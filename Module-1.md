@@ -77,3 +77,132 @@ M  lib/simplegit.rb
 * MM-> The Rakefile was modified, staged and then modified again, so there are changes to it that are both staged and unstaged.
 * A-> new files that have been added to the staging area
 * ??-> not tracked
+
+## Ignoring Files:-
+Often, you’ll have a class of files that you don’t want Git to automatically add or even show you as being untracked. These are generally automatically generated files such as log files or files produced by your build system. In such cases, you can create a file listing patterns to match them named ```.gitignore```.
+```
+$ cat .gitignore
+*.[oa]
+*~
+```
+it will ignore any file that end with .a or .o
+
+***The rules for the patterns you can put in the .gitignore file are as follows:***
+* Blank lines or lines starting with # are ignored.
+* Standard glob patterns work, and will be applied recursively throughout the entire working tree.
+* You can start patterns with a forward slash (/) to avoid recursivity.
+* You can end patterns with a forward slash (/) to specify a directory.
+* You can negate a pattern by starting it with an exclamation point (!).
+
+```
+# ignore all .a files
+*.a
+
+# but do track lib.a, even though you're ignoring .a files above
+!lib.a
+
+# only ignore the TODO file in the current directory, not subdir/TODO
+/TODO
+
+# ignore all files in any directory named build
+build/
+
+# ignore doc/notes.txt, but not doc/server/arch.txt
+doc/*.txt
+
+# ignore all .pdf files in the doc/ directory and any of its subdirectories
+doc/**/*.pdf
+```
+## git diff (view staged and unstaged changes)
+* To view Your Staged and Unstaged Changes, more prefered command as ```git diff```. It shows you the exact lines added and removed — the patch, as it were. it answers to questions.
+* What have you changed but not yet staged?
+* And what have you staged that you are about to commit?  
+
+* To see what you’ve changed but not yet staged, type git diff with no other arguments:
+```
+$ git diff
+diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
+index 8ebb991..643e24f 100644
+--- a/CONTRIBUTING.md
++++ b/CONTRIBUTING.md
+@@ -65,7 +65,8 @@ branch directly, things can get messy.
+ Please include a nice description of your changes when you submit your PR;
+ if we have to read the whole diff to figure out why you're contributing
+ in the first place, you're less likely to get feedback and have your change
+-merged in.
++merged in. Also, split your changes into comprehensive chunks if your patch is
++longer than a dozen lines.
+
+ If you are starting to work on a particular area, feel free to submit a PR
+ that highlights your work in progress (and note in the PR title that it's
+```
+* If you want to see what you’ve staged that will go into your next commit, you can use git diff --staged. This command compares your staged changes to your last commit:
+```
+$ git diff --staged
+diff --git a/README b/README
+new file mode 100644
+index 0000000..03902a1
+--- /dev/null
++++ b/README
+@@ -0,0 +1 @@
++My Project
+```
+## Committing Your Changes
+Now that your staging area is set up the way you want it, you can commit your changes using.
+```
+$ git commit
+```
+```
+$ git commit -m "your message"
+```
+## Skipping the Staging Area
+Adding the -a option to the git commit command makes Git automatically stage every file that is already tracked before doing the commit, letting you skip the git add part.
+```
+$ git commit -a -m 'Add new benchmarks'
+[master 83e38c7] Add new benchmarks
+ 1 file changed, 5 insertions(+), 0 deletions(-)
+```
+## Removing Files
+To remove a file from Git, you have to remove it from your tracked files (more accurately, remove it from your staging area) and then commit. The git rm command does that, and also removes the file from your working directory so you don’t see it as an untracked file the next time around.
+
+* directly deletion using ```rm```
+```
+$ rm PROJECTS.md
+$ git status
+On branch master
+Your branch is up-to-date with 'origin/master'.
+Changes not staged for commit:
+  (use "git add/rm <file>..." to update what will be committed)
+  (use "git checkout -- <file>..." to discard changes in working directory)
+
+        deleted:    PROJECTS.md
+
+no changes added to commit (use "git add" and/or "git commit -a")
+```
+* using ```git rm```, it will stages the file’s removal. The next time you commit, the file will be gone and no longer tracked.
+```
+$ git rm PROJECTS.md
+rm 'PROJECTS.md'
+$ git status
+On branch master
+Your branch is up-to-date with 'origin/master'.
+Changes to be committed:
+  (use "git reset HEAD <file>..." to unstage)
+
+    deleted:    PROJECTS.md
+```
+* If you modified the file or had already added it to the staging area, you must force the removal with the **-f option.** This is a safety feature to prevent accidental removal of data that hasn’t yet been recorded in a snapshot and that can’t be recovered from Git.
+* ```$ git rm --cached README``` -> used to keep the file in your working tree but remove it from your staging area. In other words, you may want to keep the file on your hard drive but not have Git track it anymore.
+## Moving Files
+* Git doesn’t explicitly track file movement.
+* if you want to rename a file in Git, you can run something like:
+```
+$ git mv file_from file_to
+```
+However, this is equivalent to running something like this:
+```
+$ mv README.md README
+$ git rm README.md
+$ git add README
+```
+The only real difference is that git mv is one command instead of three
