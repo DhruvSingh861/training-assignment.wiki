@@ -205,4 +205,111 @@ $ mv README.md README
 $ git rm README.md
 $ git add README
 ```
-The only real difference is that git mv is one command instead of three
+The only real difference is that git mv is one command instead of three.
+
+## Viewing the Commit History (```git log```)
+* By default, with no arguments, git log lists the commits made in that repository in reverse chronological order.
+* ```--patch```:- which shows the difference (the patch output) introduced in each commit.
+```
+$ git log -p -2
+here 2 denote output limit
+```
+* The most interesting option value is format, which allows you to specify your own log output format. This is especially useful when you’re generating output for machine parsing — because you specify the format explicitly, you know it won’t change with updates to Git:
+```
+$ git log --pretty=format:"%h - %an, %ar : %s"
+ca82a6d - Scott Chacon, 6 years ago : Change version number
+085bb3b - Scott Chacon, 6 years ago : Remove unnecessary test
+a11bef0 - Scott Chacon, 6 years ago : Initial commit
+```
+### Common options to git log:-
+<html>
+<body>
+<!--StartFragment-->
+
+Option | Description
+-- | --
+-p | Show the patch introduced with each commit.
+--stat | Show statistics for files modified in each commit.
+--shortstat | Display only the changed/insertions/deletions line from the --stat command.
+--name-only | Show the list of files modified after the commit information.
+--name-status | Show the list of files affected with added/modified/deleted information as well.
+--abbrev-commit | Show only the first few characters of the SHA-1 checksum instead of all 40.
+--relative-date | Display the date in a relative format (for example, “2 weeks ago”) instead of using the full date format.
+--graph | Display an ASCII graph of the branch and merge history beside the log output.
+--pretty | Show commits in an alternate format. Option values include oneline, short, full, fuller, and format (where you specify your own format).
+--oneline | Shorthand for --pretty=oneline --abbrev-commit used together.
+
+<!--EndFragment-->
+</body>
+</html>  
+
+
+### Limiting Log Output:-
+ the time-limiting options are ```--since``` and ```--until```.
+```
+$ git log --since=2.weeks
+```
+* some limiting options
+<html>
+<body>
+<!--StartFragment-->
+
+Option | Description
+-- | --
+-<n> | Show only the last n commits
+--since, --after | Limit the commits to those made after the specified date.
+--until, --before | Limit the commits to those made before the specified date.
+--author | Only show commits in which the author entry matches the specified string.
+--committer | Only show commits in which the committer entry matches the specified string.
+--grep | Only show commits with a commit message containing the string
+-S | Only show commits adding or removing code matching the string
+
+<br class="Apple-interchange-newline"><!--EndFragment-->
+</body>
+</html>
+
+## Undoing Things :-
+* One of the common undos takes place when you commit too early and possibly forget to add some files, or you mess up your commit message. If you want to redo that commit, make the additional changes you forgot, stage them, and commit again using the --amend option:
+```
+$ git commit --amend
+```
+eg:- below, You end up with a single commit — the second commit replaces the results of the first.
+```
+$ git commit -m 'Initial commit'
+$ git add forgotten_file
+$ git commit --amend
+```
+### Unstaging a Staged File
+it is useful hen you’ve changed two files and want to commit them as two separate changes, but you accidentally type git ```add *``` and stage them both. Now you want to unstage one of the two.  
+**NOTE:-Git version 2.23.0 introduced a new command: git restore. It’s basically an alternative to git reset**
+```
+$ git restore --staged filename
+```
+or
+```
+$ git reset HEAD CONTRIBUTING.md
+```
+### Unmodifying a Modified File (```$ git checkout```)
+What if you realize that you don’t want to keep your changes to the CONTRIBUTING.md file? How can you easily unmodify it — revert it back to what it looked like when you last committed (or initially cloned, or however you got it into your working directory)? Luckily, git status tells you how to do that, too. In the last example output, the unstaged area looks like this:
+```
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git checkout -- <file>..." to discard changes in working directory)
+
+    modified:   CONTRIBUTING.md
+```
+```
+$ git checkout -- CONTRIBUTING.md
+$ git status
+On branch master
+Changes to be committed:
+  (use "git reset HEAD <file>..." to unstage)
+
+    renamed:    README.md -> README
+```
+or
+```
+$ git restore CONTRIBUTING.md
+```  
+
+**Note:- It’s important to understand that git restore <file> is a dangerous command. Any local changes you made to that file are gone — Git just replaced that file with the last staged or committed version. Don’t ever use this command unless you absolutely know that you don’t want those unsaved local changes.**
