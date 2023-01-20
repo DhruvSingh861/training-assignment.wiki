@@ -496,15 +496,55 @@ git pull --verbose
 ```
 Gives verbose output during a pull which displays the content being downloaded and the merge details.  
 
-# Push :- 
+# Push :- The git push command is used to upload local repository content to a remote repository. Pushing is how you transfer commits from your local repository to a remote repo. It's the counterpart to git fetch, but whereas fetching imports commits to local branches, pushing exports commits to remote branches. Remote branches are configured using the git remote command. Pushing has the potential to overwrite changes, caution should be taken when pushing.
+## Default git push
+The following example describes one of the standard methods for publishing local contributions to the central repository. First, it makes sure your local main is up-to-date by fetching the central repository’s copy and rebasing your changes on top of them. The interactive rebase is also a good opportunity to clean up your commits before sharing them. Then, the git push command sends all of the commits on your local main to the central repository.
+```
+git checkout main
+git fetch origin main
+git rebase -i origin/main
+# Squash commits, fix up commit messages etc.
+git push origin main
+```
+Since we already made sure the local main was up-to-date, this should result in a fast-forward merge, and git push should not complain about any of the non-fast-forward issues discussed above.
+
+## Amended force push
+The git commit command accepts a --amend option which will update the previous commit. A commit is often amended to update the commit message or add new changes. Once a commit is amended a git push will fail because Git will see the amended commit and the remote commit as diverged content. The --force option must be used to push an amended commit.
+```
+# make changes to a repo and git add
+git commit --amend
+# update the existing commit message
+git push --force origin main
+````
+The above example assumes it is being executed on an existing repository with a commit history. git commit --amend is used to update the previous commit. The amended commit is then force pushed using the --force option.  
+
+## Deleting a remote branch or tag
+Sometimes branches need to be cleaned up for book keeping or organizational purposes. The fully delete a branch, it must be deleted locally and also remotely.
+```
+git branch -D branch_name
+git push origin :branch_name
+The above will delete the remote branch named branch_name passing a branch name prefixed with a colon to git push will delete the remote branch.
+```
 
 # GitHub & GitLab
+<html>
+<body>
+<!--StartFragment--><figure class="table" style="box-sizing: border-box; margin: 0px; padding: 0px; border: 0px; font-size: 17px; vertical-align: baseline; display: block; text-align: justify; color: rgb(39, 50, 57); font-family: urw-din, sans-serif; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: 0.162px; orphans: 2; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;">
 
+Parameters | GitLab | GitHub
+-- | -- | --
+Developed by | GitLab was developed by Dmitriy Zaporozhets and Valery Sizov. | GitHub was developed by Chris Wanstrath, Tom Preston-Werner, P. J. Hyett, and Scott Chacon.
+Open-sourced | GitLab is open-source for community edition. | GitHub is not open source.
+Public Repository | It allows users to make public repository. | It allows users to have unlimited free repository.
+Private Repository | GitLab also provides free private repository. | GitHub allows users to have free private repository but with a maximum of three collaborators.
+Navigation | GitLab provides the feature of navigation into the repository. | GitHub allows users to navigate usability.
+Project Analysis | GitLab provides user to see project development charts. | GitHub doesn’t have this feature yet but they can check the commit history.
+Advantages | GitLab is freely available and open is source for community editionIt is a cloud-native application and is highly secure. | It helps us create an organized document for the project.It is used for sharing the work in front of the public.
+Disadvantages | GitLab is available with many bugs and it makes the user experience sloppy.It is difficult to manage code reviews for first-timers. | There is a limited private repository.It supports only Git version control.
+Company | It is owned by GitLab Inc. | It is owned by Microsoft Corporation.
+Security | More secure than Github. | It is less secure as security Dashboard, License Compliance is missing in GitHub.
+Attachments | Gitlab supports adding other types of attachments. | GitHub does not allow adding other types of attachments.
 
-# Merge Request
-
-
-# Pull Request
-
-
-# Forking
+</figure><br class="Apple-interchange-newline"><!--EndFragment-->
+</body>
+</html>
