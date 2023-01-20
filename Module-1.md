@@ -313,3 +313,198 @@ $ git restore CONTRIBUTING.md
 ```  
 
 **Note:- It’s important to understand that git restore <file> is a dangerous command. Any local changes you made to that file are gone — Git just replaced that file with the last staged or committed version. Don’t ever use this command unless you absolutely know that you don’t want those unsaved local changes.**
+## Branching
+The way Git branches is incredibly lightweight, making branching operations nearly instantaneous, and switching back and forth between branches generally just as fast.
+* Git doesn’t store data as a series of changesets or differences, but instead as a series of snapshots.
+* When you want to add a new feature or fix a bug—no matter how big or how small—you spawn a new branch to encapsulate your changes.
+* A branch represents an independent line of development. Branches serve as an abstraction for the edit/stage/commit process. You can think of them as a way to request a brand new working directory, staging area, and project history. New commits are recorded in the history for the current branch, which results in a fork in the history of the project.
+* The local branch exists on the local machine and can be seen only by the local user.
+* The remote branch is a branch on a remote location (in most cases origin). 
+
+* ```git branch``` :-List all branchs in your repository. This is synonymous with ```git branch --list```.
+* ```git branch <branch>``` :- Create a new branch called ＜branch＞. This does not check out the new branch.
+* ```git branch -d <branch>``` :- Delete the specified branch. This is a “safe” operation in that Git prevents you from deleting the branch if it has unmerged changes.
+* ```git branch -D <branch>``` :- Force delete the specified branch, even if it has unmerged changes. This is the command to use if you want to permanently throw away all of the commits associated with a particular line of development.
+* ```git branch -m <branch>``` :- Rename the current branch to ＜branch＞.
+* ```git branch -a``` :- List all remote branches. 
+### Creating remote branches
+The git branch command also works on remote branches. In order to operate on remote branches, a remote repo must first be configured and added to the local repo config.
+```
+$ git remote add new-remote-repo https://bitbucket.com/user/repo.git
+# Add remote repo to local repo config
+$ git push <new-remote-repo> crazy-experiment~
+# pushes the crazy-experiment branch to new-remote-repo
+```
+This command will push a copy of the local branch crazy-experiment to the remote repo ＜remote＞.
+
+* Deleting Branches :- Once you’ve finished working on a branch and have merged it into the main code base, you’re free to delete the branch without losing any history:
+```
+git branch -d crazy-experiment
+```
+However, if the branch hasn’t been merged, the above command will output an error message:
+```
+error: The branch 'crazy-experiment' is not fully merged. If you are sure you want to delete it, run 'git branch -D crazy-experiment'.
+```
+This protects you from losing access to that entire line of development. If you really want to delete the branch (e.g., it’s a failed experiment), you can use the capital -D flag:
+```
+git branch -D crazy-experiment
+```
+This deletes the branch regardless of its status and without warnings, so use it judiciously.
+
+The previous commands will delete a local copy of a branch. The branch may still exist in remote repos. To delete a remote branch execute the following.
+```
+git push origin --delete crazy-experiment
+```
+Or
+```
+git push origin :crazy-experiment
+```
+
+## Cherry Picking:-
+* Cherry picking is the act of picking a commit from a branch and applying it to another.
+* git cherry-pick is a powerful command that enables arbitrary Git commits to be picked by reference and appended to the current working HEAD.
+* git cherry-pick can be useful for undoing changes.  
+
+To demonstrate how to use git cherry-pick let us assume we have a repository with the following branch state:
+```
+    a - b - c - d   Main
+         \
+           e - f - g Feature
+```
+git cherry-pick usage is straight forward and can be executed like:
+
+git cherry-pick commitSha
+In this example commitSha is a commit reference. You can find a commit reference by using git log. In this example we have constructed lets say we wanted to use commit `f` in main. First we ensure that we are working on the main branch.
+
+git checkout main
+Then we execute the cherry-pick with the following command:
+
+git cherry-pick f
+Once executed our Git history will look like:
+```
+    a - b - c - d - f   Main
+         \
+           e - f - g Feature
+```
+The f commit has been successfully picked into the main branch.
+# Merge conflicts
+* Sometimes multiple developers may try to edit the same content. If Developer A tries to edit code that Developer B is editing a conflict may occur. To alleviate the occurrence of conflicts developers will work in separate isolated branches. The git merge command's primary responsibility is to combine separate branches and resolve any conflicting edits.
+* Conflicts generally arise when two people have changed the same lines in a file, or if one developer deleted a file while another developer was modifying it. In these cases, Git cannot automatically determine what is correct. Conflicts only affect the developer conducting the merge, the rest of the team is unaware of the conflict. Git will mark the file as being conflicted and halt the merging process. It is then the developers' responsibility to resolve the conflict.
+## Types of merge conflicts
+1. Git fails to start the merge :- A merge will fail to start when Git sees there are changes in either the working directory or staging area of the current project. Git fails to start the merge because these pending changes could be written over by the commits that are being merged in. When this happens, it is not because of conflicts with other developer's, but conflicts with pending local changes. The local state will need to be stabilized using git stash, git checkout, git commit or git reset. A merge failure on start will output the following error message:
+```
+error: Entry '<fileName>' not uptodate. Cannot merge. (Changes in working directory)
+```
+2. Git fails during the merge
+A failure DURING a merge indicates a conflict between the current local branch and the branch being merged. This indicates a conflict with another developers code. Git will do its best to merge the files but will leave things for you to resolve manually in the conflicted files. A mid-merge failure will output the following error message:
+```
+error: Entry '<fileName>' would be overwritten by merge. Cannot merge. (Changes in staging area)
+```  
+
+## How to identify merge conflicts
+As we have experienced from the proceeding example, Git will produce some descriptive output letting us know that a CONFLICT has occcured. We can gain further insight by running the git status command
+```
+$ git status
+On branch main
+You have unmerged paths.
+(fix conflicts and run "git commit")
+(use "git merge --abort" to abort the merge)
+
+Unmerged paths:
+(use "git add <file>..." to mark resolution)
+
+both modified:   merge.txt
+``` 
+
+The output from git status indicates that there are unmerged paths due to a conflict. The merge.text file now appears in a modified state. Let's examine the file and see whats modified.
+```
+$ cat merge.txt
+<<<<<<< HEAD
+this is some content to mess with
+content to append
+=======
+totally different content to merge later
+>>>>>>> new_branch_to_merge_later
+```
+Here we have used the cat command to put out the contents of the merge.txt file. We can see some strange new additions
+
+<<<<<<< HEAD
+=======
+>>>>>>> new_branch_to_merge_later
+Think of these new lines as "conflict dividers". The ======= line is the "center" of the conflict. All the content between the center and the <<<<<<< HEAD line is content that exists in the current branch main which the HEAD ref is pointing to. Alternatively all content between the center and >>>>>>> new_branch_to_merge_later is content that is present in our merging branch.  
+
+## How to resolve merge conflicts using the command line
+The most direct way to resolve a merge conflict is to edit the conflicted file. Open the merge.txt file in your favorite editor. For our example lets simply remove all the conflict dividers. The modified merge.txt content should then look like:
+
+this is some content to mess with
+content to append
+totally different content to merge later
+Once the file has been edited use git add merge.txt to stage the new merged content. To finalize the merge create a new commit by executing:
+```
+git commit -m "merged and resolved the conflict in merge.txt"
+```
+Git will see that the conflict has been resolved and creates a new merge commit to finalize the merge.
+
+### Git commands that can help resolve merge conflicts
+
+* git status :- The status command is in frequent use when a working with Git and during a merge it will help identify conflicted files.
+
+* git log --merge :- Passing the --merge argument to the git log command will produce a log with a list of commits that conflict between the merging branches.
+
+* git diff :- diff helps find differences between states of a repository/files. This is useful in predicting and preventing merge conflicts.
+
+### Tools for when git fails to start a merge
+* git checkout :- checkout can be used for undoing changes to files, or for changing branches
+* git reset --mixed :- reset can be used to undo changes to the working directory and staging area.
+
+### Tools for when git conflicts arise during a merge
+* git merge --abort :-Executing git merge with the --abort option will exit from the merge process and return the branch to the state before the merge began.
+* git reset :- Git reset can be used during a merge conflict to reset conflicted files to a know good state.  
+
+# Remote
+* The git remote command lets you create, view, and delete connections to other repositories. Remote connections are more like bookmarks rather than direct links into other repositories.
+* The git remote command is one piece of the broader system which is responsible for syncing changes. Records registered through the git remote command are used in conjunction with the git fetch, git push, and git pull commands.
+![01](https://user-images.githubusercontent.com/79684954/213685342-bea9e82c-5508-4d4e-8adb-885f12b5b608.svg)
+* The git remote command is essentially an interface for managing a list of remote entries that are stored in the repository's ./.git/config file.
+* git remote :- List the remote connections you have to other repositories.
+* git remote -v :- Same as the above command, but include the URL of each connection.
+* ADD <NAME> <URL> :- Adds a record to ./.git/config for remote named ＜name＞ at the repository url ＜url＞.
+Accepts a -f option, that will git fetch immediately after the remote record is created.  
+Accepts a --tags option, that will git fetch immediately and import every tag from the remote repository.  
+* RENAME <OLD> <NEW> :- Updates ./.git/config to rename the record ＜OLD＞ to ＜NEW＞. All remote-tracking branches and configuration settings for the remote are updated.
+
+
+# Pull :- The git pull command first runs git fetch which downloads content from the specified remote repository. Then a git merge is executed to merge the remote content refs and heads into a new local merge commit. To better demonstrate the pull and merging process let us consider the following example. Assume we have a repository with a main branch and a remote origin.
+* git pull <remote> :- Fetch the specified remote’s copy of the current branch and immediately merge it into the local copy. This is the same as
+```
+git fetch ＜remote>
+```
+followed by 
+```
+git merge origin/＜current-branch＞.
+```
+```
+git pull --no-commit <remote>
+```
+Similar to the default invocation, fetches the remote content but does not create a new merge commit.
+```
+git pull --rebase <remote>
+```
+Same as the previous pull Instead of using git merge to integrate the remote branch with the local one, use git rebase.
+```
+git pull --verbose
+```
+Gives verbose output during a pull which displays the content being downloaded and the merge details.  
+
+# Push :- 
+
+# GitHub & GitLab
+
+
+# Merge Request
+
+
+# Pull Request
+
+
+# Forking
