@@ -551,6 +551,54 @@ Attachments | Gitlab supports adding other types of attachments. | GitHub does n
 </body>
 </html>
 
-## Merge Request
-## Pull Request
-## Forking
+# Merge Request
+**GitHub uses the Git pull request, and GitLab uses the Git merge request.** (BOTH ARE SAME)
+You can create a merge request from the list of merge requests.  
+1. On the top bar, select Main menu > Projects and find your project.
+2. On the left menu, select Merge requests.
+3. In the top right, select New merge request.
+4. Select a source and target branch and then Compare branches and continue.
+5. Fill out the fields and select Create merge request.  
+
+When you use Git commands locally
+You can create a merge request by running Git commands on your local machine.
+* Create a branch:
+```
+git checkout -b my-new-branch
+```
+* Create, edit, or delete files. The stage and commit them:
+```
+git add .
+git commit -m "My commit message"
+```
+* Push your branch to GitLab
+```
+git push origin my-new-branch
+```
+GitLab prompts you with a direct link for creating a merge request:
+```
+remote: To create a merge request for my-new-branch, visit:
+remote:   https://gitlab.example.com/my-group/my-project/merge_requests/new?merge_request%5Bsource_branch%5D=my-new-branch
+```  
+
+# Pull Request
+Pull requests let you tell others about changes you've pushed to a branch in a repository on GitHub. Once a pull request is opened, you can discuss and review the potential changes with collaborators and add follow-up commits before your changes are merged into the base branch.  
+
+# Forking
+A fork in Git is simply a copy of an existing repository in which the new owner disconnects the codebase from previous committers. A fork often occurs when a developer becomes dissatisfied or disillusioned with the direction of a project and wants to detach their work from that of the original project.  
+
+You might fork a project to propose changes to the upstream repository. In this case, it's good practice to regularly sync your fork with the upstream repository. To do this, you'll need to use Git on the command line. You can practice setting the upstream repository using the same [octocat/Spoon-Knife](https://github.com/octocat/Spoon-Knife) repository you just forked.
+
+On GitHub.com, navigate to the [octocat/Spoon-Knife](https://github.com/octocat/Spoon-Knife) repository.
+In the top-right corner of the page, click Fork.
+Fork button
+Select an owner for the forked repository.
+Create a new fork page with owner dropdown emphasized
+By default, forks are named the same as their upstream repositories. You can change the name of the fork to distinguish it further.
+Create a new fork page with repository name field emphasized
+Optionally, add a description of your fork.
+Create a new fork page with description field emphasized
+Choose whether to copy only the default branch or all branches to the new fork. For many forking scenarios, such as contributing to open-source projects, you only need to copy the default branch. By default, only the default branch is copied.
+Option to copy only the default branch
+Click Create fork.
+Emphasized create fork button
