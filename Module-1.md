@@ -589,16 +589,17 @@ A fork in Git is simply a copy of an existing repository in which the new owner 
 
 You might fork a project to propose changes to the upstream repository. In this case, it's good practice to regularly sync your fork with the upstream repository. To do this, you'll need to use Git on the command line. You can practice setting the upstream repository using the same [octocat/Spoon-Knife](https://github.com/octocat/Spoon-Knife) repository you just forked.
 
+You might fork a project to propose changes to the upstream repository. In this case, it's good practice to regularly sync your fork with the upstream repository. To do this, you'll need to use Git on the command line. You can practice setting the upstream repository using the same [octocat/Spoon-Knife](https://github.com/octocat/Spoon-Knife) repository you just forked.
+
 On GitHub.com, navigate to the [octocat/Spoon-Knife](https://github.com/octocat/Spoon-Knife) repository.
 In the top-right corner of the page, click Fork.
 Fork button
-Select an owner for the forked repository.
-Create a new fork page with owner dropdown emphasized
-By default, forks are named the same as their upstream repositories. You can change the name of the fork to distinguish it further.
-Create a new fork page with repository name field emphasized
+* Select an owner for the forked repository.
+* Create a new fork page with owner dropdown emphasized
+* By default, forks are named the same as their upstream repositories. You can change the name of the fork to distinguish it further.
+* Create a new fork page with repository name field emphasized
 Optionally, add a description of your fork.
 Create a new fork page with description field emphasized
-Choose whether to copy only the default branch or all branches to the new fork. For many forking scenarios, such as contributing to open-source projects, you only need to copy the default branch. By default, only the default branch is copied.
-Option to copy only the default branch
-Click Create fork.
-Emphasized create fork button
+* Choose whether to copy only the default branch or all branches to the new fork. For many forking scenarios, such as contributing to open-source projects, you only need to copy the default branch. By default, only the default branch is copied.
+* Option to copy only the default branch
+* Click Create fork.
