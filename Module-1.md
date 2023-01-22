@@ -474,7 +474,8 @@ Accepts a --tags option, that will git fetch immediately and import every tag fr
 * RENAME <OLD> <NEW> :- Updates ./.git/config to rename the record ＜OLD＞ to ＜NEW＞. All remote-tracking branches and configuration settings for the remote are updated.
 
 
-# Pull :- The git pull command first runs git fetch which downloads content from the specified remote repository. Then a git merge is executed to merge the remote content refs and heads into a new local merge commit. To better demonstrate the pull and merging process let us consider the following example. Assume we have a repository with a main branch and a remote origin.
+# Pull
+The git pull command first runs git fetch which downloads content from the specified remote repository. Then a git merge is executed to merge the remote content refs and heads into a new local merge commit. To better demonstrate the pull and merging process let us consider the following example. Assume we have a repository with a main branch and a remote origin.
 * git pull <remote> :- Fetch the specified remote’s copy of the current branch and immediately merge it into the local copy. This is the same as
 ```
 git fetch ＜remote>
@@ -496,7 +497,8 @@ git pull --verbose
 ```
 Gives verbose output during a pull which displays the content being downloaded and the merge details.  
 
-# Push :- The git push command is used to upload local repository content to a remote repository. Pushing is how you transfer commits from your local repository to a remote repo. It's the counterpart to git fetch, but whereas fetching imports commits to local branches, pushing exports commits to remote branches. Remote branches are configured using the git remote command. Pushing has the potential to overwrite changes, caution should be taken when pushing.
+# Push
+The git push command is used to upload local repository content to a remote repository. Pushing is how you transfer commits from your local repository to a remote repo. It's the counterpart to git fetch, but whereas fetching imports commits to local branches, pushing exports commits to remote branches. Remote branches are configured using the git remote command. Pushing has the potential to overwrite changes, caution should be taken when pushing.
 ## Default git push
 The following example describes one of the standard methods for publishing local contributions to the central repository. First, it makes sure your local main is up-to-date by fetching the central repository’s copy and rebasing your changes on top of them. The interactive rebase is also a good opportunity to clean up your commits before sharing them. Then, the git push command sends all of the commits on your local main to the central repository.
 ```
@@ -548,3 +550,7 @@ Attachments | Gitlab supports adding other types of attachments. | GitHub does n
 </figure><br class="Apple-interchange-newline"><!--EndFragment-->
 </body>
 </html>
+
+## Merge Request
+## Pull Request
+## Forking
