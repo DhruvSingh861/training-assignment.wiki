@@ -340,6 +340,9 @@ $ git checkout --track origin/<base-branch>
 * ```git branch -D <branch>``` :- Force delete the specified branch, even if it has unmerged changes. This is the command to use if you want to permanently throw away all of the commits associated with a particular line of development.
 * ```git branch -m <branch>``` :- Rename the current branch to ＜branch＞.
 * ```git branch -a``` :- List all remote branches. 
+* ```git log --graph``` :- shows the graph of commits and branches can also be visualised.
+![git_graph](https://user-images.githubusercontent.com/79684954/214027383-81de6987-bb70-4ff4-b52d-9c3622d16c28.JPG)  
+
 ### Creating remote branches
 The git branch command also works on remote branches. In order to operate on remote branches, a remote repo must first be configured and added to the local repo config.
 ```
