@@ -315,6 +315,8 @@ $ git restore CONTRIBUTING.md
 **Note:- It’s important to understand that git restore <file> is a dangerous command. Any local changes you made to that file are gone — Git just replaced that file with the last staged or committed version. Don’t ever use this command unless you absolutely know that you don’t want those unsaved local changes.**
 ## Branching
 The way Git branches is incredibly lightweight, making branching operations nearly instantaneous, and switching back and forth between branches generally just as fast.
+* One beanch that is active all time is head branch.
+* 99 % time, we work with local branched in our repository.
 * Git doesn’t store data as a series of changesets or differences, but instead as a series of snapshots.
 * When you want to add a new feature or fix a bug—no matter how big or how small—you spawn a new branch to encapsulate your changes.
 * A branch represents an independent line of development. Branches serve as an abstraction for the edit/stage/commit process. You can think of them as a way to request a brand new working directory, staging area, and project history. New commits are recorded in the history for the current branch, which results in a fork in the history of the project.
@@ -324,6 +326,9 @@ The way Git branches is incredibly lightweight, making branching operations near
 * ```git branch``` :-List all branchs in your repository. This is synonymous with ```git branch --list```.
 * ```git branch <branch>``` :- Create a new branch called ＜branch＞. This does not check out the new branch.
 * ```git branch -d <branch>``` :- Delete the specified branch. This is a “safe” operation in that Git prevents you from deleting the branch if it has unmerged changes.
+* ```git checkout <branch-name>``` :- switch to branch <branch-name>. (it has other lots of uses, it is not specific to switching).
+* ```git switch <branch-name>``` :- specifically used for switching branched unambiguously.
+* Renaming :- Switch to that branch and run ```git branch -m new-name```.
 * ```git branch -D <branch>``` :- Force delete the specified branch, even if it has unmerged changes. This is the command to use if you want to permanently throw away all of the commits associated with a particular line of development.
 * ```git branch -m <branch>``` :- Rename the current branch to ＜branch＞.
 * ```git branch -a``` :- List all remote branches. 
