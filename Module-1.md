@@ -328,16 +328,24 @@ The way Git branches is incredibly lightweight, making branching operations near
 * ```git branch -d <branch>``` :- Delete the specified branch. This is a “safe” operation in that Git prevents you from deleting the branch if it has unmerged changes.
 * ```git checkout <branch-name>``` :- switch to branch <branch-name>. (it has other lots of uses, it is not specific to switching).
 * ```git switch <branch-name>``` :- specifically used for switching branched unambiguously.
-* Renaming :- Switch to that branch and run ```git branch -m new-name```.
+* Renaming :-  ```git branch -m old-name new-name```.
+* Tracking :- Connecting branches with each other.
+```
+$ git branch --track <new-branch> origin/<base-branch>
+```
+or
+```
+$ git checkout --track origin/<base-branch>
+```
 * ```git branch -D <branch>``` :- Force delete the specified branch, even if it has unmerged changes. This is the command to use if you want to permanently throw away all of the commits associated with a particular line of development.
 * ```git branch -m <branch>``` :- Rename the current branch to ＜branch＞.
 * ```git branch -a``` :- List all remote branches. 
 ### Creating remote branches
 The git branch command also works on remote branches. In order to operate on remote branches, a remote repo must first be configured and added to the local repo config.
 ```
-$ git remote add new-remote-repo https://bitbucket.com/user/repo.git
+$ git remote add new-remote-repo 
 # Add remote repo to local repo config
-$ git push <new-remote-repo> crazy-experiment~
+$ git push <new-remote-repo>
 # pushes the crazy-experiment branch to new-remote-repo
 ```
 This command will push a copy of the local branch crazy-experiment to the remote repo ＜remote＞.
@@ -363,6 +371,20 @@ git push origin --delete crazy-experiment
 Or
 ```
 git push origin :crazy-experiment
+```
+**Note :- while pushing branch we can use -u option with push like ```git push -u <remote> <branch name>```.  **
+**The -u flag creates a tracking reference for every branch that you successfully push onto the remote repository. The local branch you push is automatically linked with the remote branch. This allows you to use commands such as git pull.  **
+**Since the -u flag is used, your local branch is automatically linked to the master branch. Therefore, whenever you need to pull changes from the master branch, you can use the command git pull without any arguments. **
+
+## Merging Branches
+bringing ne commits from another branch to your current head branch.
+* Check out the branch that should receive the changes.
+```
+git switch main
+```
+* execute the merge command with the name of the branch that contains the desired changes.
+```
+git merge feature/uploader
 ```
 
 ## Cherry Picking:-
