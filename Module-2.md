@@ -133,7 +133,12 @@ Constant | It should be in uppercase letters such as RED, YELLOW.If the name con
 
 # OOPs
 ## Encapsulation
-
+Encapsulation in Java is a process of wrapping code and data together into a single unit, for example, a capsule which is mixed of several medicines.
+encapsulation in java
+We can create a fully encapsulated class in Java by making all the data members of the class private. Now we can use setter and getter methods to set and get the data in it.
+It provides you the control over the data. Suppose you want to set the value of id which should be greater than 100 only, you can write the logic inside the setter method. You can write the logic not to store the negative numbers in the setter methods.
+It is a way to achieve data hiding in Java because other class will not be able to access the data through the private data members.
+The Java Bean class is the example of a fully encapsulated class.
 
 ## Inheritance
 * Although a subclass includes all of the members of its superclass, it cannot access those members of the superclass that have been declared as private.
