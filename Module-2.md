@@ -446,7 +446,7 @@ Recaught: java.lang.NullPointerException: demo
 ```
 The program also illustrates how to create one of Java’s standard exception objects. Pay
 close attention to this line:
-``
+```
 throw new NullPointerException("demo");
 ```
 ## throws
@@ -633,6 +633,8 @@ general form:
 ```
 String replace(CharSequence original, CharSequence replacement)
 ```
+* trim() : The trim( ) method returns a copy of the invoking string from which any leading and trailing
+whitespace has been removed.
 
 
 
