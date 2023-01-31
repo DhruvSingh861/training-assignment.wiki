@@ -82,6 +82,23 @@ to create a large number of #defined constants or const declarations.)
 * A constructor initializes an object immediately upon creation. It has the same name as the
 class in which it resides and is syntactically similar to a method. Once defined, the constructor
 is automatically called immediately after the object is created, before the new operator completes.
+* The destructor is the opposite of the constructor. The constructor is used to initialize objects while the destructor is used to delete or destroy the object that releases the resource occupied by the object.
+* there is no concept of destructor in Java. In place of the destructor, Java provides the garbage collector that works the same as the destructor. The garbage collector is a program (thread) that runs on the JVM. It automatically deletes the unused objects (objects that are no longer used) and free-up the memory.
+* It is noted that when the garbage collector destroys the object, the JRE calls the finalize() method to close the connections such as database and network connection.
+* the main issue is that sometimes the developer needs immediate access to memory management.
+* The Java Object class provides the finalize() method that works the same as the destructor. The syntax of the finalize() method is as follows:
+```
+protected void finalize throws Throwable()  
+{  
+//resources to be close  
+}
+```
+* It is not a destructor but it provides extra security. It ensures the use of external resources like closing the file, etc. before shutting down the program. We can call it by using the method itself or invoking the method System.runFinalizersOnExit(true).
+* It is a protected method of the Object class that is defined in the java.lang package.
+* It can be called only once.
+* We need to call the finalize() method explicitly if we want to override the method.
+* The gc() is a method of JVM executed by the Garbage Collector. It invokes when the heap memory is full and requires more memory for new arriving objects.
+* Except for the unchecked exceptions, the JVM ignores all the exceptions that occur by the finalize() method.
 
 ## Initialization Blocks
 the initializer block is used to declare/initialize the common part of various constructors of a class. The initializer block contains the code that is always executed whenever an instance is created and it runs each time when an object of the class is created.
@@ -174,8 +191,63 @@ to inheritance.
 
 
 ## Overriding/Overloading
-
-
+### Overriding
+* when a method in a subclass has the same name and type signature as
+a method in its superclass, then the method in the subclass is said to override the method in
+the superclass.
+* When an overridden method is called from within a subclass, it will always
+refer to the version of that method defined by the subclass. The version of the method defined
+by the superclass will be hidden.
+* If you wish to access the superclass version of an overridden method, you can do so by
+using super.
+```
+class B extends A {
+int k;
+B(int a, int b, int c) {
+super(a, b);
+k = c;
+}
+void show() {
+**super.show();** // this calls A's show()
+System.out.println("k: " + k);
+}
+}
+```
+## Overloading
+* Method overriding occurs only when the names and the type signatures of the two
+methods are identical. If they are not, then the two methods are simply overloaded.
+```
+class A {
+int i, j;
+A(int a, int b) {
+i = a;
+j = b;
+}
+// display i and j
+void show() {
+System.out.println("i and j: " + i + " " + j);
+}
+}
+// Create a subclass by extending class A.
+class B extends A {
+int k;
+B(int a, int b, int c) {
+super(a, b);
+k = c;
+}
+// overload show()
+void show(String msg) {
+System.out.println(msg + k);
+}
+}
+class Override {
+public static void main(String args[]) {
+B subOb = new B(1, 2, 3);
+**subOb.show("This is k: ");** // this calls show() in B
+**subOb.show();** // this calls show() in A
+}
+}
+```
 
 # Operators
 Instanceof
