@@ -635,10 +635,7 @@ String replace(CharSequence original, CharSequence replacement)
 ```
 * trim() : The trim( ) method returns a copy of the invoking string from which any leading and trailing
 whitespace has been removed.
-
-
-
-
+* To change char cases use ```String toLowerCase()``` and ```String toUpperCase()```
 
 ## equals() Versus ==
 It is important to understand that the equals() method and the == operator perform two
@@ -646,20 +643,227 @@ different operations. As just explained, the equals() method compares the charac
 a String object. The == operator compares two object references to see whether they refer
 to the same instance.
 
+## StringBuffer
+StringBuffer is a peer class of String that provides much of the functionality of strings.
+As you know, String represents fixed-length, immutable character sequences. In contrast,
+StringBuffer represents growable and writeable character sequences. StringBuffer may have
+characters and substrings inserted in the middle or appended to the end. StringBuffer will
+automatically grow to make room for such additions and often has more characters preallocated
+than are actually needed, to allow room for growth. Java uses both classes heavily, but many
+programmers deal only with String and let Java manipulate StringBuffers behind the scenes
+by using the overloaded + operator.  
+StringBuffer defines these four constructors:
+1. StringBuffer( )
+2. StringBuffer(int size)
+3. StringBuffer(String str)
+4. StringBuffer(CharSequence chars)
+
+* length() vs capacity()
+```
+//StringBuffer length vs. capacity.
+class StringBufferDemo {
+public static void main(String args[]) {
+StringBuffer sb = new StringBuffer("Hello");
+System.out.println("buffer = " + sb);
+System.out.println("length = " + sb.length());
+System.out.println("capacity = " + sb.capacity());
+}
+}
+```
+Here is the output of this program, which shows how StringBuffer reserves extra space
+for additional manipulations:
+```
+buffer = Hello
+length = 5
+capacity = 21
+```
+Since sb is initialized with the string “Hello” when it is created, its length is 5. Its capacity is 21
+because **room for 16 additional characters is automatically added.**
+* To set the length of the buffer within a StringBuffer object, use setLength( ). Its general form is ```void setLength(int len)```
+* The value of a single character can be obtained from a StringBuffer via the charAt( ) method.
+You can set the value of a character within a StringBuffer using setCharAt( ). Their general
+forms are shown here:
+```
+char charAt(int where)
+void setCharAt(int where, char ch)
+```
+* The append( ) method concatenates the string representation of any other type of data to the
+end of the invoking StringBuffer object. It has several overloaded versions. Here are a few
+of its forms:
+```
+StringBuffer append(String str)
+StringBuffer append(int num)
+StringBuffer append(Object obj)
+```
+Here, index specifies the index at which point the string will be inserted into the invoking
+StringBuffer object.
+```
+The following sample program inserts “like” between “I” and “Java”:
+// Demonstrate insert().
+class insertDemo {
+public static void main(String args[]) {
+StringBuffer sb = new StringBuffer("I Java!");
+sb.insert(2, "like ");
+System.out.println(sb);
+}
+}
+```
+* reverse() : You can reverse the characters within a StringBuffer object using reverse( ), shown here:
+StringBuffer reverse()
 
 
-String manipulation and various methods on String class.
-String and Memory
+## StringBuilder
+It is identical to StringBuffer except for one important
+difference: it is not synchronized, which means that it is not thread-safe. The advantage of
+StringBuilder is faster performance. However, in cases in which you are using multithreading,
+you must use StringBuffer rather than StringBuilder.  
+contructores :-
+* StringBuilder(): Constructs a string builder with no characters in it and an initial capacity of 16 characters.
+* StringBuilder(int capacity): Constructs a string builder with no characters in it and an initial capacity specified by the capacity argument.
+* StringBuilder(CharSequence seq): Constructs a string builder that contains the same characters as the specified CharSequence.
+* StringBuilder(String str): Constructs a string builder initialized to the contents of the specified string. 
+
 
 # Dates
-Working with Dates, TimeZone
-Date Parsing, Conversion
+## Working with Dates
+Java provides the Date class available in java.util package, this class encapsulates the current date and time.
+The Date class supports two constructors as shown in the following table.
+<html>
+<body>
+<!--StartFragment-->
+
+Sr.No. | Constructor & Description
+-- | --
+1 | Date( )This constructor initializes the object with the current date and time.
+2 | Date(long millisec)This constructor accepts an argument that equals the number of milliseconds that have elapsed since midnight, January 1, 1970.
+
+<!--EndFragment-->
+</body>
+</html>
+Following are the methods of the date class.
+<html>
+<body>
+<!--StartFragment-->
+
+Sr.No. | Method & Description
+-- | --
+1 | boolean after(Date date)Returns true if the invoking Date object contains a date that is later than the one specified by date, otherwise, it returns false.
+2 | boolean before(Date date)Returns true if the invoking Date object contains a date that is earlier than the one specified by date, otherwise, it returns false.
+3 | Object clone( )Duplicates the invoking Date object.
+4 | int compareTo(Date date)Compares the value of the invoking object with that of date. Returns 0 if the values are equal. Returns a negative value if the invoking object is earlier than date. Returns a positive value if the invoking object is later than date.
+5 | int compareTo(Object obj)Operates identically to compareTo(Date) if obj is of class Date. Otherwise, it throws a ClassCastException.
+6 | boolean equals(Object date)Returns true if the invoking Date object contains the same time and date as the one specified by date, otherwise, it returns false.
+7 | long getTime( )Returns the number of milliseconds that have elapsed since January 1, 1970.
+8 | int hashCode( )Returns a hash code for the invoking object.
+9 | void setTime(long time)Sets the time and date as specified by time, which represents an elapsed time in milliseconds from midnight, January 1, 1970.
+10 | String toString( )Converts the invoking Date object into a string and returns the result.
+
+<!--EndFragment-->
+</body>
+</html>
+
+## Date Formatting Using SimpleDateFormat
+SimpleDateFormat is a concrete class for formatting and parsing dates in a locale-sensitive manner. SimpleDateFormat allows you to start by choosing any user-defined patterns for date-time formatting.
+```
+public class DateDemo {
+
+   public static void main(String args[]) {
+      Date dNow = new Date( );
+      **SimpleDateFormat ft = new SimpleDateFormat ("E yyyy.MM.dd 'at' hh:mm:ss a zzz");**
+      System.out.println("Current Date: " + ****ft.format(dNow)****);
+   }
+}
+```
+```
+Current Date: Sun 2004.07.18 at 04:14:09 PM PDT
+```
+<html>
+<body>
+<!--StartFragment-->
+
+Character | Description | Example
+-- | -- | --
+G | Era designator | AD
+y | Year in four digits | 2001
+M | Month in year | July or 07
+d | Day in month | 10
+h | Hour in A.M./P.M. (1~12) | 12
+H | Hour in day (0~23) | 22
+m | Minute in hour | 30
+s | Second in minute | 55
+S | Millisecond | 234
+E | Day in week | Tuesday
+D | Day in year | 360
+F | Day of week in month | 2 (second Wed. in July)
+w | Week in year | 40
+W | Week in month | 1
+a | A.M./P.M. marker | PM
+k | Hour in day (1~24) | 24
+K | Hour in A.M./P.M. (0~11) | 10
+z | Time zone | Eastern Standard Time
+' | Escape for text | Delimiter
+" | Single quote | `
+
+<!--EndFragment-->
+</body>
+</html>
+
+
 
 # Wrapper Classes
-Using Wrapper Classes.
-Creating Wrapper Objects.
-Autoboxing
-Wrapper Objects Conversion
+## Using Wrapper Classes.
+* The wrapper class in Java provides the mechanism to convert primitive into object and object into primitive.
+* Since J2SE 5.0, autoboxing and unboxing feature convert primitives into objects and objects into primitives automatically. The automatic conversion of primitive into an object is known as autoboxing and vice-versa unboxing.
+* Java is an object-oriented programming language, so we need to deal with objects many times like in Collections, Serialization, Synchronization, etc. Let us see the different scenarios, where we need to use the wrapper classes.
+
+1. Change the value in Method: Java supports only call by value. So, if we pass a primitive value, it will not change the original value. But, if we convert the primitive value in an object, it will change the original value.
+2. Serialization: We need to convert the objects into streams to perform the serialization. If we have a primitive value, we can convert it in objects through the wrapper classes.
+3. Synchronization: Java synchronization works with objects in Multithreading.
+java.util package: The java.util package provides the utility classes to deal with objects.
+4. Collection Framework: Java collection framework works with objects only. All classes of the collection framework (ArrayList, LinkedList, Vector, HashSet, LinkedHashSet, TreeSet, PriorityQueue, ArrayDeque, etc.) deal with objects only.
+<html>
+<body>
+<!--StartFragment-->
+
+Primitive Type | Wrapper class
+-- | --
+boolean | Boolean
+char | Character
+byte | Byte
+short | Short
+int | Integer
+long | Long
+float | Float
+double | Double
+
+<!--EndFragment-->
+</body>
+</html>
+
+## Autoboxing
+The automatic conversion of primitive data type into its corresponding wrapper class is known as autoboxing, for example, byte to Byte, char to Character, int to Integer, long to Long, float to Float, boolean to Boolean, double to Double, and short to Short.
+* Since Java 5, we do not need to use the valueOf() method of wrapper classes to convert the primitive into objects.
+```
+int a=20;  
+Integer i=Integer.valueOf(a);//converting int into Integer explicitly  
+Integer j=a;//autoboxing, now compiler will write Integer.valueOf(a) internally 
+```
+## Unboxing
+The automatic conversion of wrapper type into its corresponding primitive type is known as unboxing. It is the reverse process of autoboxing. Since Java 5, we do not need to use the intValue() method of wrapper classes to convert the wrapper type into primitives.
+```
+Integer a=new Integer(3);    
+int i=a.intValue();//converting Integer to int explicitly  
+int j=a;//unboxing, now compiler will write a.intValue() internally 
+```
+
+
+
+
+
+
+## Creating Wrapper Objects.
+## Autoboxing
+## Wrapper Objects Conversion
 
 # Garbage Collection
 Java Memory Management Overview
@@ -702,4 +906,12 @@ Thread States.
 Sleep, notify, notifyAll, yield, join methods.
 Synchronization.
 Locks.
-Thread Interaction.
+Thread Interaction.Primitive Type	Wrapper class
+boolean	[Boolean](https://www.javatpoint.com/java-boolean)
+char	[Character](https://www.javatpoint.com/post/java-character)
+byte	[Byte](https://www.javatpoint.com/java-byte)
+short	[Short](https://www.javatpoint.com/java-short)
+int	[Integer](https://www.javatpoint.com/java-integer)
+long	[Long](https://www.javatpoint.com/java-long)
+float	[Float](https://www.javatpoint.com/java-float)
+double	[Double](https://www.javatpoint.com/java-double)
