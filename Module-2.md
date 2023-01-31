@@ -248,30 +248,404 @@ B subOb = new B(1, 2, 3);
 }
 }
 ```
+### Dynamic method dispatch
+Method overriding forms the basis for one of Java’s most
+powerful concepts: dynamic method dispatch. Dynamic method dispatch is the mechanism
+by which a call to an overridden method is resolved at run time, rather than compile time.
+Dynamic method dispatch is important because this is how Java implements run-time
+polymorphism.
 
 # Operators
-Instanceof
-Conditional
-Logical
-Arithmetic
+## Instanceof
+* The java instanceof operator is used to test whether the object is an instance of the specified type (class or subclass or interface).
+* The instanceof in java is also known as type comparison operator because it compares the instance with type. It returns either true or false. If we apply the instanceof operator with any variable that has null value, it returns false.  
+
+## Logical and Conditional
+* And (&&) :- only return true when both values are true.
+* Or (||) :- only return false when both value are false.
+* ternary :- The meaning of ternary is composed of three parts. The ternary operator (? :) consists of three operands. It is used to evaluate Boolean expressions. The operator decides which value will be assigned to the variable. It is the only conditional operator that accepts three operands. It can be used instead of the if-else statement.
+```
+variable = (condition) ? expression1 : expression2
+```
+
+## Arithmetic
+these include +,-,*,/,%
+
+## Operator Precedence Table
+<html>
+<body>
+<!--StartFragment-->
+
+Precedence | Operator | Type | Associativity
+-- | -- | -- | --
+15 | ()[]· | ParenthesesArray subscriptMember selection | Left to Right
+14 | ++-- | Unary post-incrementUnary post-decrement | Left to Right
+13 | ++--+-!~( type ) | Unary pre-incrementUnary pre-decrementUnary plusUnary minusUnary logical negationUnary bitwise complementUnary type cast | Right to left
+12 | */% | MultiplicationDivisionModulus | Left to right
+11 | +- | AdditionSubtraction | Left to right
+10 | <<>>>>> | Bitwise left shiftBitwise right shift with sign extensionBitwise right shift with zero extension | Left to right
+9 | <<=>>=instanceof | Relational less thanRelational less than or equalRelational greater thanRelational greater than or equalType comparison (objects only) | Left to right
+8 | ==!= | Relational is equal toRelational is not equal to | Left to right
+7 | & | Bitwise AND | Left to right
+6 | ^ | Bitwise exclusive OR | Left to right
+5 | \| | Bitwise inclusive OR | Left to right
+4 | && | Logical AND | Left to right
+3 | \|\| | Logical OR | Left to right
+2 | ? : | Ternary conditional | Right to left
+1 | =+=-=*=/=%= | AssignmentAddition assignmentSubtraction assignmentMultiplication assignmentDivision assignmentModulus assignment | Right to left
+
+<p style="color: rgb(0, 0, 0); font-family: &quot;Times New Roman&quot;; font-size: medium; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;"><i>Larger number means higher precedence</i>.</p><!--EndFragment-->
+</body>
+</html>
+
 
 # Control Flow Statements
-For Loop
-Enhanced For Loop
-While Loop
-Switch
-Do Loop
-Continue/Break
-Labelled/Unlabelled Statements
+## For Loop
+```
+for(initialization, condition, increment/decrement) {    
+//block of statements    
+}    
+```
+## Enhanced For Loop
+for each loop
+```
+for(data_type var : array_name/collection_name){    
+//statements    
+}
+```
+## While Loop
+```
+while(condition){    
+//looping statements    
+}
+```
+## Switch
+```
+switch (expression){  
+    case value1:  
+     statement1;  
+     break;  
+    .  
+    .  
+    .  
+    case valueN:  
+     statementN;  
+     break;  
+    default:  
+     default statement;  
+}  
+```
+## Do Loop
+```
+do     
+{    
+//statements    
+} while (condition); 
+```
+
+## Continue/Break
+### break
+The break statement in java is used to terminate from the loop immediately. When a break statement is encountered inside a loop, the loop iteration stops there, and control returns from the loop immediately to the first statement after the loop. Basically, break statements are used in situations when we are not sure about the actual number of iteration for the loop, or we want to terminate the loop based on some condition.
+Labelled/Unlabelled Statements.
+### continue
+The continue statement in Java is used to skip the current iteration of a loop. We can use continue statement inside any types of loops such as for, while, and do-while loop. Basically continue statements are used in the situations when we want to continue the loop but do not want the remaining statement after the continue statement.
+
 
 # Exceptions
-Using Try-Catch and Try-with-Resource
-Finally
-Exception Hierarchy
-Creating a custom Exception
+Although the default exception handler provided by the Java run-time system is useful for
+debugging, you will usually want to handle an exception yourself. Doing so provides two
+benefits. First, it allows you to fix the error. Second, it prevents the program from automatically
+terminating. Most users would be confused (to say the least) if your program stopped running and printed a stack trace whenever an error occurred! Fortunately, it is quite easy
+to prevent this.
+
+## Using Try-Catch and Try-with-Resource
+To guard against and handle a run-time error, simply enclose the code that you want
+to monitor inside a try block. Immediately following the try block, include a catch clause
+that specifies the exception type that you wish to catch.
+```
+class Exc2 {
+public static void main(String args[]) {
+int d, a;
+try { // monitor a block of code.
+d = 0;
+a = 42 / d;
+System.out.println("This will not be printed.");
+} catch (ArithmeticException e) { // catch divide-by-zero error
+System.out.println("Division by zero.");
+}
+System.out.println("After catch statement.");
+}
+}
+```
+```
+This program generates the following output:
+Division by zero.
+After catch statement.
+```
+* The goal of most well-constructed catch clauses should be to resolve the exceptional
+condition and then continue on as if the error had never happened.
+* Throwable overrides the toString() method (defined by Object) so that it returns a string
+containing a description of the exception. You can display this description in a println( )
+statement by simply passing the exception as an argument. For example, the catch block
+in the preceding program can be rewritten like this:
+```
+catch (ArithmeticException e) {
+System.out.println("Exception: " + e);
+a = 0; // set a to zero and continue
+}
+```
+output :
+```
+Exception: java.lang.ArithmeticException: / by zero
+```
+* In some cases, more than one exception could be raised by a single piece of code. To handle
+this type of situation, you can specify two or more catch clauses, each catching a different
+type of exception.
+## throw
+it is possible for your program to throw an exception explicitly, using the throw
+statement. The general form of throw is shown here:
+```
+throw ThrowableInstance;
+```
+Here, ThrowableInstance must be an object of type Throwable or a subclass of Throwable.
+Primitive types, such as int or char, as well as non-Throwable classes, such as String and
+Object, cannot be used as exceptions.
+* There are two ways you can obtain a Throwable object:
+1. using a parameter in a catch clause.
+2. or creating one with the new operator.
+* The flow of execution stops immediately after the throw statement; any subsequent
+statements are not executed. The nearest enclosing try block is inspected to see if it has a
+catch statement that matches the type of exception. If it does find a match, control is
+transferred to that statement. If not, then the next enclosing try statement is inspected, and
+so on. If no matching catch is found, then the default exception handler halts the program
+and prints the stack trace.
+```
+// Demonstrate throw.
+class ThrowDemo {
+static void demoproc() {
+try {
+throw new NullPointerException("demo");
+} catch(NullPointerException e) {
+System.out.println("Caught inside demoproc.");
+throw e; // rethrow the exception
+}
+}
+public static void main(String args[]) {
+try {
+demoproc();
+} catch(NullPointerException e) {
+System.out.println("Recaught: " + e);
+}
+}
+}
+```
+output:
+```
+Caught inside demoproc.
+Recaught: java.lang.NullPointerException: demo
+```
+The program also illustrates how to create one of Java’s standard exception objects. Pay
+close attention to this line:
+``
+throw new NullPointerException("demo");
+```
+## throws
+* If a method is capable of causing an exception that it does not handle, it must specify this
+behavior so that callers of the method can guard themselves against that exception. You do
+this by including a throws clause in the method’s declaration.
+* Athrows clause lists the types
+of exceptions that a method might throw. This is necessary for all exceptions, except those of type Error or RuntimeException, or any of their subclasses. All other exceptions that a method
+can throw must be declared in the throws clause. If they are not, a compile-time error will result.
+This is the general form of a method declaration that includes a throws clause:
+```
+type method-name(parameter-list) throws exception-list
+{
+// body of method
+}
+```
+
+## Finally
+When exceptions are thrown, execution in a method takes a rather abrupt, nonlinear path
+that alters the normal flow through the method. Depending upon how the method is coded,
+it is even possible for an exception to cause the method to return prematurely. This could
+be a problem in some methods. For example, if a method opens a file upon entry and
+closes it upon exit, then you will not want the code that closes the file to be bypassed
+by the exception-handling mechanism. The finally keyword is designed to address this
+contingency.
+* finally creates a block of code that will be executed after a try/catch block has
+completed and before the code following the try/catch block. The finally block will
+execute whether or not an exception is thrown. If an exception is thrown, the finally
+block will execute even if no catch statement matches the exception.
+* This can be useful for closing file handles and freeing up any other resources that
+might have been allocated at the beginning of a method with the intent of disposing of them
+before returning.
+* The finally clause is optional. However, each try statement requires at
+least one catch or a finally clause.
+* If the try statement executes normally, without error. then also the finally block is executed.
+
+## Exception Hierarchy
+![download](https://user-images.githubusercontent.com/79684954/215726501-050f1ce2-7bea-4ef0-aa86-88e692dd4e31.png)
+
+## Creating a custom Exception
+Exception defines four constructors.
+1. Exception()
+2. Exception(String msg)
+The first form creates an exception that has no description. The second form lets you specify
+a description of the exception.
+* Although specifying a description when an exception is created is often useful, sometimes
+it is better to override toString( ). Here’s why: The version of toString( ) defined by Throwable
+(and inherited by Exception) first displays the name of the exception followed by a colon, which
+is then followed by your description.
+* The following example declares a new subclass of Exception and then uses that subclass
+to signal an error condition in a method. It overrides the toString( ) method, allowing a
+carefully tailored description of the exception to be displayed.
+```
+// This program creates a custom exception type.
+class MyException extends Exception {
+private int detail;
+MyException(int a) {
+detail = a;
+}
+public String toString() {
+return "MyException[" + detail + "]";
+}
+}
+class ExceptionDemo {
+static void compute(int a) throws MyException {
+System.out.println("Called compute(" + a + ")");
+if(a > 10)
+throw new MyException(a);
+System.out.println("Normal exit");
+}
+public static void main(String args[]) {
+try {
+compute(1);
+compute(20);
+} catch (MyException e) {
+System.out.println("Caught " + e);
+}
+}
+}
+```
+Output :
+```
+Called compute(1)
+Normal exit
+Called compute(20)
+Caught MyException[20]
+```
+## Chained Exceptions:
+The chained exception feature allows you to associate another exception
+with an exception. This second exception describes the cause of the first exception. For example,
+imagine a situation in which a method throws an ArithmeticException because of an attempt
+to divide by zero. However, the actual cause of the problem was that an I/O error occurred,
+which caused the divisor to be set improperly.
+* To allow chained exceptions, two constructors and two methods were added to Throwable.
+The constructors are shown here:  
+Throwable(Throwable causeExc)  
+Throwable(String msg, Throwable causeExc)  
+The chained exception methods added to Throwable are getCause( ) and initCause( ).
+* These methods are shown in Table 10-3 and are repeated here for the sake of discussion.  
+Throwable getCause( )
+Throwable initCause(Throwable causeExc)  
+* The getCause( ) method returns the exception that underlies the current exception. If there
+is no underlying exception, null is returned. The initCause( ) method associates causeExc with
+the invoking exception and returns a reference to the exception.
+
 
 # Strings
-String, StringBuilder and StringBuffer.
+## String Constructors, StringBuilder and StringBuffer.
+* To create a String initialized by an array
+of characters, use the constructor shown here:
+String(char chars[ ])
+* The contents of the array are copied whenever you create a String object from an array. If you
+modify the contents of the array after you have created the string, the String will be unchanged.
+* 
+## Special String Operations
+These operations
+include the automatic creation of new String instances from string literals, concatenation of
+multiple String objects by use of the + operator, and the conversion of other data types to a
+string representation. There are explicit methods available to perform all of these functions,
+but Java does them automatically as a convenience for the programmer and to add clarity.
+* String Concatenation: In general, Java does not allow operators to be applied to String objects. The one exception
+to this rule is the + operator, which concatenates two strings, producing a String object as the result.
+* When Java converts data into its string representation during concatenation, it does so by
+calling one of the overloaded versions of the string conversion method valueOf( ) defined
+by String. valueOf() is overloaded for all the simple types and for type Object. For the simple
+types, valueOf() returns a string that contains the human-readable equivalent of the value
+with which it is called.
+## Character Extraction
+* charAt() : To extract a single character from a String, you can refer directly to an individual character
+via the charAt() method. It has this general form: ```char charAt(int where)```
+* getChars() : If you need to extract more than one character at a time, you can use the getChars( ) method. It has this general form:
+```
+void getChars(int sourceStart, int sourceEnd, char target[ ], int targetStart)
+```
+* toCharArray( ) : If you want to convert all the characters in a String object into a character array, the easiest way is to call toCharArray( ). It returns an array of characters for the entire string. It has this
+general form:
+```
+char[ ] toCharArray( )
+```
+## String Comparison
+* To compare two strings for equality, use equals( ). It has this general form: ```boolean equals(Object str)```
+* To perform a comparison that ignores case differences, call equalsIgnoreCase( ). When it compares two strings, it considers A-Z to be the same as a-z. It has this general form: 
+```
+boolean equalsIgnoreCase(String str)
+```
+* The regionMatches( ) method compares a specific region inside a string with another specific
+region in another string. There is an overloaded form that allows you to ignore case in such
+comparisons. Here are the general forms for these two methods:
+```
+boolean regionMatches(int startIndex, String str2, int str2StartIndex, int numChars)
+boolean regionMatches(boolean ignoreCase, int startIndex, String str2, int str2StartIndex, int numChars)
+```
+For both versions, startIndex specifies the index at which the region begins within the
+invoking String object. The String being compared is specified by str2. The index at which
+the comparison will start within str2 is specified by str2StartIndex. The length of the substring
+being compared is passed in numChars. In the second version, if ignoreCase is true, the case
+of the characters is ignored. Otherwise, case is significant.
+* The startsWith() method determines whether a given String begins with a specified string.
+Conversely, endsWith() determines whether the String in question ends with a specified
+string. They have the following general forms:
+```
+boolean startsWith(String str)
+boolean endsWith(String str)
+```
+* int compareTo(String str) :- returns -
+Less than zero if the invoking string is less than str.  
+Greater than zero if the invoking string is greater than str.  
+Zero if the two strings are equal. 
+* indexOf() Searches for the first occurrence of a character or substring.
+* lastIndexOf() Searches for the last occurrence of a character or substring.
+* substring() :- You can extract a substring using substring( ). It has two forms.
+```
+String substring(int startIndex)
+String substring(int startIndex, int endIndex)
+```
+* replace( )
+The replace( ) method has two forms. The first replaces all occurrences of one character in
+the invoking string with another character
+```
+String replace(char original, char replacement)
+```
+The second form of replace( ) replaces one character sequence with another. It has this
+general form:
+```
+String replace(CharSequence original, CharSequence replacement)
+```
+
+
+
+
+
+## equals() Versus ==
+It is important to understand that the equals() method and the == operator perform two
+different operations. As just explained, the equals() method compares the characters inside
+a String object. The == operator compares two object references to see whether they refer
+to the same instance.
+
+
+
 String manipulation and various methods on String class.
 String and Memory
 
