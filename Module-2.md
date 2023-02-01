@@ -858,27 +858,664 @@ int j=a;//unboxing, now compiler will write a.intValue() internally
 
 
 
-
-
-
-## Creating Wrapper Objects.
-## Autoboxing
-## Wrapper Objects Conversion
-
 # Garbage Collection
-Java Memory Management Overview
-Collections and Generics
-HashCode and Equals methods.
-Collections classes.
-Comparator and Comparable interfaces.
-Collections Sorting
-Generics
+* Garbage collection in Java is the process by which Java programs perform automatic memory management. Java programs compile to bytecode that can be run on a Java Virtual Machine, or JVM for short. When Java programs run on the JVM, objects are created on the heap, which is a portion of memory dedicated to the program. Eventually, some objects will no longer be needed. The garbage collector finds these unused objects and deletes them to free up memory.
+* in-use object, or a referenced object, means that some part of your program still maintains a pointer to that object. An unused or unreferenced object is no longer referenced by any part of your program. So the memory used by an unreferenced object can be reclaimed.
+* The programmer need not care for all those objects which are no longer in use. Garbage collector destroys these objects. The main objective of Garbage Collector is to free heap memory by destroying unreachable objects.
+* Just before destroying an object, Garbage Collector calls finalize() method on the object to perform cleanup activities. Once finalize() method completes, Garbage Collector destroys that object.
+finalize() method is present in Object class with the following prototype.
+```
+protected void finalize() throws Throwable
+```
+1. The finalize() method is called by Garbage Collector, not JVM. However, Garbage Collector is one of the modules of JVM.
+2. Object class finalize() method has an empty implementation. Thus, it is recommended to override the finalize() method to dispose of system resources or perform other cleanups.
+
+# Collections and Generics
+## HashCode()
+* When using a hash table,collections calculate the hash value for a given key using the hashCode() method. Then they use this value internally to store the data so that access operations are much more efficient.
+* It returns an integer value which represents hashCode value for this Method.
+Syntax:
+```
+public int hashCode()
+```
+* If two objects are equal according to the equals(Object) method, calling the hashCode() method on each of the two objects must produce the same value
+* If two objects are unequal according to the equals(java.lang.Object) method, calling the hashCode method on each of the two objects doesn't need to produce distinct integer results. However, developers should be aware that producing distinct integer results for unequal objects improves the performance of hash tables.
+* It is perfectly legal to have negative hash codes, and if you are looking for hash values as used in hash-based collections you can use Math.abs(hash). This can also give you negative numbers when hash is bigger than 2^31, and the best way would be to use a shift mask **(key.hashCode() & 0x7fffffff) % M**, where M is the table size.
+
+## Collections Interfaces
+* The Collection interface is the foundation upon which the Collections Framework is built
+because it must be implemented by any class that defines a collection.
+```
+interface Collection<E>
+```
+* Objects are added to a collection by calling add( ). Notice that add( ) takes an argument
+of type E, which means that objects added to a collection must be compatible with the type of
+data expected by the collection. You can add the entire contents of one collection to another
+by calling addAll( ).
+* You can remove an object by using remove( ). To remove a group of objects, call
+removeAll( ). You can remove all elements except those of a specified group by calling
+retainAll( ). To empty a collection, call clear( ).
+* The toArray( ) methods return an array that contains the elements stored in the invoking
+collection. The first returns an array of Object. The second returns an array of elements that
+have the same type as the array specified as a parameter.
+* Collection extends the
+Iterable interface. This means that all collections can be cycled through by use of the for-each
+style for loop.
+* Collection Enables you to work with groups of objects; it is at the top of the collections
+hierarchy.
+* The Collections Framework defines several interfaces ->  
+
+* Deque : Extends Queue to handle a double-ended queue. (Added by Java SE 6.)
+* List : Extends Collection to handle sequences (lists of objects).
+* NavigableSet : Extends SortedSet to handle retrieval of elements based on closest-match
+searches. (Added by Java SE 6.)
+* Queue : Extends Collection to handle special types of lists in which elements are
+removed only from the head.
+* Set : Extends Collection to handle sets, which must contain unique elements.
+* SortedSet : Extends Set to handle sorted sets.  
+
+* A NullPointerException is thrown if an attempt is made to store a null object and null elements
+are not allowed in the collection.
+* The List interface extends Collection and declares the behavior of a collection that stores a sequence of elements. Elements can be inserted or accessed by their position in the list, using a zero-based index. A list may contain duplicate elements.
+* The Set interface defines a set. It extends Collection and declares the behavior of a collection
+that does not allow duplicate elements. Therefore, the add( ) method returns false if an attempt is made to add duplicate elements to a set. It does not define any additional methods of its
+own.
+* The SortedSet interface extends Set and declares the behavior of a set sorted in ascending
+order.
+* The NavigableSet interface was added by Java SE 6. It extends SortedSet and declares the
+behavior of a collection that supports the retrieval of elements based on the closest match to
+a given value or values.
+* The Queue interface extends Collection and declares the behavior of a queue, which is often a
+first-in, first-out list. However, there are types of queues in which the ordering is based upon
+other criteria.
+* The Deque interface was added by Java SE 6. It extends Queue and declares the behavior of
+a double-ended queue. Double-ended queues can function as standard, first-in, first-out
+queues or as last-in, first-out stacks.
+
+
+
+## Collections classes
+* Some of the classes provide full implementations that can be
+used as-is. Others are abstract, providing skeletal implementations that are used as starting
+points for creating concrete collections. None of the collection classes are synchronized, but it is possible to obtain synchronized versions.  
+
+* AbstractCollection : Implements most of the Collection interface.
+* AbstractList : Extends AbstractCollection and implements most of the List interface.
+* AbstractQueue : Extends AbstractCollection and implements parts of the Queue interface.
+* AbstractSequentialList : Extends AbstractList for use by a collection that uses sequential rather than random
+access of its elements.
+* LinkedList : Implements a linked list by extending AbstractSequentialList.
+* ArrayList :  Implements a dynamic array by extending AbstractList.
+* ArrayDeque : Implements a dynamic double-ended queue by extending AbstractCollection and
+implementing the Deque interface. (Added by Java SE 6.)
+* AbstractSet : Extends AbstractCollection and implements most of the Set interface.
+* EnumSet : Extends AbstractSet for use with enum elements.
+* HashSet : Extends AbstractSet for use with a hash table.
+* LinkedHashSet : Extends HashSet to allow insertion-order iterations.
+* PriorityQueue : Extends AbstractQueue to support a priority-based queue.
+* TreeSet : Implements a set stored in a tree. Extends AbstractSet.
+
+## Comparator interfaces.
+* Both TreeSet and TreeMap store elements in sorted order. However, it is the comparator that
+defines precisely what “sorted order” means. By default, these classes store their elements
+by using what Java refers to as “natural ordering,” which is usually the ordering that you
+would expect (A before B, 1 before 2, and so forth).
+* If you want to order elements a different way, then specify a Comparator when you construct the set or map. Doing so gives you the
+ability to govern precisely how elements are stored within sorted collections and maps.
+Comparator is a generic interface that has this declaration:
+```
+interface Comparator<T>
+```
+Here, T specifies the type of objects being compared.
+* The Comparator interface defines two methods: compare() and equals(). The compare( )
+method, shown here, compares two elements for order:
+```
+int compare(T obj1, T obj2)
+```
+obj1 and obj2 are the objects to be compared. This method returns zero if the objects are equal.
+It returns a positive value if obj1 is greater than obj2. Otherwise, a negative value is returned.
+The method can throw a ClassCastException if the types of the objects are not compatible
+for comparison. By overriding compare( ), you can alter the way that objects are ordered. For
+example, to sort in reverse order, you can create a comparator that reverses the outcome of
+a comparison.
+* The equals( ) method, shown here, tests whether an object equals the invoking comparator:
+```
+boolean equals(Object obj)
+```
+Here, obj is the object to be tested for equality. The method returns true if obj and the invoking
+object are both Comparator objects and use the same ordering.
+```
+// Use a comparator to sort accounts by last name.
+import java.util.*;
+// Compare last whole words in two strings.
+class TComp implements Comparator<String> {
+public int compare(String a, String b) {
+int i, j, k;
+String aStr, bStr;
+aStr = a;
+bStr = b;
+// Find index of beginning of last name.
+i = aStr.lastIndexOf(' ');
+j = bStr.lastIndexOf(' ');
+k = aStr.substring(i).compareTo(bStr.substring(j));
+if(k==0) // last names match, check entire name
+return aStr.compareTo(bStr);
+else
+return k;
+}
+// No need to override equals.
+}
+class TreeMapDemo2 {
+public static void main(String args[]) {
+// Create a tree map.
+TreeMap<String, Double> tm = new TreeMap<String, Double>(new TComp());
+// Put elements to the map.
+tm.put("John Doe", new Double(3434.34));
+tm.put("Tom Smith", new Double(123.22));
+tm.put("Jane Baker", new Double(1378.00));
+tm.put("Tod Hall", new Double(99.22));
+tm.put("Ralph Smith", new Double(-19.08));
+// Get a set of the entries.
+Set<Map.Entry<String, Double>> set = tm.entrySet();
+// Display the elements.
+for(Map.Entry<String, Double> me : set) {
+System.out.print(me.getKey() + ": ");
+System.out.println(me.getValue());
+}
+System.out.println();
+// Deposit 1000 into John Doe's account.
+double balance = tm.get("John Doe");
+tm.put("John Doe", balance + 1000);
+System.out.println("John Doe's new balance: " +
+tm.get("John Doe"));
+}
+}
+```
+Output :
+```
+Jane Baker: 1378.0
+John Doe: 3434.34
+Todd Hall: 99.22
+Ralph Smith: -19.08
+Tom Smith: 123.22
+John Doe’s new balance: 4434.34
+```
+The comparator class TComp compares two strings that hold first and last names. It does
+so by first comparing last names. To do this, it finds the index of the last space in each string
+and then compares the substrings of each element that begin at that point. In cases where last
+names are equivalent, the first names are then compared. This yields a tree map that is sorted
+by last name, and within last name by first name.
+
+
+## Comparable vs Comparator
+<html>
+<body>
+<!--StartFragment-->
+
+Comparable | Comparator
+-- | --
+1) Comparable provides a single sorting sequence. In other words, we can sort the collection on the basis of a single element such as id, name, and price. | The Comparator provides multiple sorting sequences. In other words, we can sort the collection on the basis of multiple elements such as id, name, and price etc.
+2) Comparable affects the original class, i.e., the actual class is modified. | Comparator doesn't affect the original class, i.e., the actual class is not modified.
+3) Comparable provides compareTo() method to sort elements. | Comparator provides compare() method to sort elements.
+4) Comparable is present in java.lang package. | A Comparator is present in the java.util package.
+5) We can sort the list elements of Comparable type by Collections.sort(List) method. | We can sort the list elements of Comparator type by Collections.sort(List, Comparator) method.
+
+<!--EndFragment-->
+</body>
+</html>
+
+## Generics
+* the Collections Framework is arguably the single most important use of generics in the Java API.
+* The reason for this is that generics add type safety to the Collections Framework.
+* Prior to generics, all collections stored references of type Object. This allowed any type
+of reference to be stored in the collection. The preceding program uses this feature to store
+references to objects of type String in list, but any type of reference could have been stored.
+Unfortunately, the fact that a pre-generics collection stored Object references could easily
+lead to errors. First, it required that you, rather than the compiler, ensure that only objects of
+the proper type be stored in a specific collection. For example, in the preceding example, list
+is clearly intended to store Strings, but there is nothing that actually prevents another type
+of reference from being added to the collection.
+* Generics means parameterized types. The idea is to allow type (Integer, String, … etc., and user-defined types) to be a parameter to methods, classes, and interfaces. Using Generics, it is possible to create classes that work with different data types. An entity such as class, interface, or method that operates on a parameterized type is a generic entity.
+```
+// To create an instance of generic class 
+BaseType <Type> obj = new BaseType <Type>()
+```
+**Note: In Parameter type we can not use primitives like ‘int’,’char’ or ‘double’.**
+
+
+
+
 
 # File IO
-Understanding of various File related classes
-Read/Write Files
+## File :- Although most of the classes defined by java.io operate on streams, the File class does not.
+* It deals directly with files and the file system. That is, the File class does not specify how
+information is retrieved from or stored in files; it describes the properties of a file itself. A
+File object is used to obtain or manipulate the information associated with a disk file, such
+as the permissions, time, date, and directory path, and to navigate subdirectory hierarchies.
+
+* A directory in Java is treated
+simply as a File with one additional property—a list of filenames that can be examined by
+the list( ) method.
+* The following constructors can be used to create File objects:
+1. File(String directoryPath)
+2. File(String directoryPath, String filename)
+3. File(File dirObj, String filename)
+4. File(URI uriObj)
+
+Here, directoryPath is the path name of the file, filename is the name of the file or subdirectory,
+dirObj is a File object that specifies a directory, and uriObj is a URI object that describes
+a file.
+* The following example creates three files: f1, f2, and f3. The first File object is constructed
+with a directory path as the only argument. The second includes two arguments—the path
+and the filename. The third includes the file path assigned to f1 and a filename; f3 refers to the
+same file as f2.
+* File f1 = new File("/");
+* File f2 = new File("/","autoexec.bat");
+* File f3 = new File(f1,"autoexec.bat");
+**NOTE :- Java does the right thing with path separators between UNIX and Windows conventions.**
+**If you use a forward slash (/) on a Windows version of Java, the path will still resolve correctly.**
+**Remember, if you are using the Windows convention of a backslash character (\), you will need**
+**to use its escape sequence (\\) within a string.**
+
+```
+// Demonstrate File.
+import java.io.File;
+class FileDemo {
+static void p(String s) {
+System.out.println(s);
+}
+public static void main(String args[]) {
+File f1 = new File("/java/COPYRIGHT");
+p("File Name: " + f1.getName());
+p("Path: " + f1.getPath());
+p("Abs Path: " + f1.getAbsolutePath());
+p("Parent: " + f1.getParent());
+p(f1.exists() ? "exists" : "does not exist");
+p(f1.canWrite() ? "is writeable" : "is not writeable");
+p(f1.canRead() ? "is readable" : "is not readable");
+p("is " + (f1.isDirectory() ? "" : "not" + " a directory"));
+p(f1.isFile() ? "is normal file" : "might be a named pipe");
+p(f1.isAbsolute() ? "is absolute" : "is not absolute");
+p("File last modified: " + f1.lastModified());
+p("File size: " + f1.length() + " Bytes");
+}
+}
+```
+Output: 
+```
+File Name: COPYRIGHT
+Path: /java/COPYRIGHT
+Abs Path: /java/COPYRIGHT
+Parent: /java
+exists
+is writeable
+is readable
+is not a directory
+is normal file
+is absolute
+File last modified: 812465204000
+File size: 695 Bytes
+```
+Most of the File methods are self-explanatory. isFile( ) and isAbsolute( ) are not. isFile( )
+returns true if called on a file and false if called on a directory. Also, isFile( ) returns false
+for some special files, such as device drivers and named pipes, so this method can be used
+to make sure the file will behave as a file. The isAbsolute( ) method returns true if the file
+has an absolute path and false if its path is relative.
+
+
+## The Closeable and Flushable Interfaces
+Recently (with the release of JDK 5), two interfaces were added to java.io: Closeable and
+Flushable. The interfaces are implemented by several of the I/O classes. Their inclusion
+does not add new functionality to the stream classes. They simply offer a uniform way of
+specifying that a stream can be closed or flushed.
+* Objects of a class that implements Closeable can be closed. It defines the close( ) method,
+shown here:
+```
+void close( ) throws IOException
+```
+This method closes the invoking stream, releasing any resources that it may hold. This
+interface is implemented by all of the I/O classes that open a stream that can be closed.
+* Objects of a class that implements Flushable can force buffered output to be written
+to the stream to which the object is attached. It defines the flush( ) method, shown here:
+```
+void flush( ) throws IOException
+```
+Flushing a stream typically causes buffered output to be physically written to the underlying
+device. This interface is implemented by all of the I/O classes that write to a stream.
+## The Stream Classes
+* Java’s stream-based I/O is built upon four abstract classes: InputStream, OutputStream,
+Reader, and Writer.
+* They are used to create several concrete stream subclasses. Although your programs perform their I/O
+operations through concrete subclasses, the top-level classes define the basic functionality
+common to all stream classes.
+* InputStream and OutputStream are designed for byte streams.
+* Reader and Writer are designed for character streams.
+* The byte stream classes and the character stream classes form separate hierarchies. In general, you should use the character stream classes when
+working with characters or strings, and use the byte stream classes when working with
+bytes or other binary objects.
+## Reading Console inputs
+* using a byte stream to read console input is still
+technically possible, but doing so is not recommended. The preferred method of reading
+console input is to use a character-oriented stream, which makes your program easier to
+internationalize and maintain.
+* In Java, console input is accomplished by reading from System.in. To obtain a characterbased
+stream that is attached to the console, wrap System.in in a BufferedReader object.
+* Because System.in refers to an object of type InputStream, it can be used for inputStream.
+Putting it all together, the following line of code creates a BufferedReader that is connected
+to the keyboard:
+```
+BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+```
+* To read a character from a BufferedReader, use read( ).
+```
+// Use a BufferedReader to read characters from the console.
+import java.io.*;
+class BRRead {
+public static void main(String args[])
+throws IOException
+{
+char c;
+BufferedReader br = new
+BufferedReader(new InputStreamReader(System.in));
+System.out.println("Enter characters, 'q' to quit.");
+// read characters
+do {
+c = (char) br.read();
+System.out.println(c);
+} while(c != 'q');
+}
+}
+```
+output:
+```
+Enter characters, 'q' to quit.
+123abcq
+1
+2
+3
+a
+b
+c
+q
+```
+* To read a string from the keyboard, use the version of readLine( ) that is a member of the
+BufferedReader class.
+```
+// Read a string from console using a BufferedReader.
+import java.io.*;
+class BRReadLines {
+public static void main(String args[])
+throws IOException
+{
+// create a BufferedReader using System.in
+BufferedReader br = new BufferedReader(new
+InputStreamReader(System.in));
+String str;
+System.out.println("Enter lines of text.");
+System.out.println("Enter 'stop' to quit.");
+do {
+str = br.readLine();
+System.out.println(str);
+} while(!str.equals("stop"));
+}
+}
+```
+## Writing Console Output
+* Console output is most easily accomplished with print( ) and println( ).
+* These methods are defined by the class PrintStream (which is the type of object referenced by System.out). Even though
+System.out is a byte stream, using it for simple program output is still acceptable. However,
+a character-based alternative is there.
+* PrintStream is an output stream derived from OutputStream, it also implements
+the low-level method write( ). Thus, write( ) can be used to write to the console. The simplest
+form of write( ) defined by PrintStream is shown here:
+```
+void write(int byteval)
+```
+```
+// Demonstrate System.out.write().
+class WriteDemo {
+public static void main(String args[]) {
+int b;
+b = 'A';
+System.out.write(b);
+System.out.write('\n');
+}
+}
+```
+* Although using System.out to write to the console is acceptable, its use is recommended
+mostly for debugging purposes or for sample programs, such as those found in this book.
+For real-world programs, the recommended method of writing to the console when using
+Java is through a PrintWriter stream.
+* To write to the console by using a PrintWriter, specify System.out for the output stream
+and flush the stream after each newline.
+```
+public class PrintWriterDemo {
+public static void main(String args[]) {
+PrintWriter pw = new PrintWriter(System.out, true);
+pw.println("This is a string");
+int i = -7;
+pw.println(i);
+double d = 4.5e-7;
+pw.println(d);
+}
+}
+```
+output :
+```
+This is a string
+-7
+4.5E-7
+```
+Demo programs : 
+```
+/* Copy a text file.
+To use this program, specify the name
+of the source file and the destination file.
+For example, to copy a file called FIRST.TXT
+to a file called SECOND.TXT, use the following
+command line.
+java CopyFile FIRST.TXT SECOND.TXT
+*/
+import java.io.*;
+class CopyFile {
+public static void main(String args[])
+throws IOException
+{
+int i;
+FileInputStream fin;
+FileOutputStream fout;
+try {
+// open input file
+try {
+fin = new FileInputStream(args[0]);
+} catch(FileNotFoundException e) {
+System.out.println("Input File Not Found");
+return;
+}
+// open output file
+try {
+fout = new FileOutputStream(args[1]);
+} catch(FileNotFoundException e) {
+System.out.println("Error Opening Output File");
+return;
+}
+} catch(ArrayIndexOutOfBoundsException e) {
+System.out.println("Usage: CopyFile From To");
+return;
+}
+// Copy File
+try {
+do {
+i = fin.read();
+if(i != -1) fout.write(i);
+} while(i != -1);
+} catch(IOException e) {
+System.out.println("File Error");
+}
+fin.close();
+fout.close();
+}
+}
+```
+* In Java, errors are passed to your program via exceptions, not by values returned by read( ).
+Thus, when read( ) returns –1, it means only one thing: the end of the file has been
+encountered.
+
+## FileInputStream
+The FileInputStream class creates an InputStream that you can use to read bytes from a file.  
+Its two most common constructors are shown here:
+```
+FileInputStream(String filepath)
+FileInputStream(File fileObj)
+```
+The following example creates two FileInputStreams that use the same disk file and each
+of the two constructors:
+```
+FileInputStream f0 = new FileInputStream("/autoexec.bat")
+File f = new File("/autoexec.bat");
+FileInputStream f1 = new FileInputStream(f);
+```
+
+## FileOutputStream
+FileOutputStream creates an OutputStream that you can use to write bytes to a file.  
+Its most commonly used constructors are shown here:
+```
+FileOutputStream(String filePath)
+FileOutputStream(File fileObj)
+FileOutputStream(String filePath, boolean append)
+FileOutputStream(File fileObj, boolean append
+```
+* Creation of a FileOutputStream is not dependent on the file already existing.
+FileOutputStream will create the file before opening it for output when you create the
+object. In the case where you attempt to open a read-only file, an IOException will be
+thrown.
+
+Demo program :-
+```
+// Demonstrate FileOutputStream.
+import java.io.*;
+class FileOutputStreamDemo {
+public static void main(String args[]) throws IOException {
+String source = "Now is the time for all good men\n"
++ " to come to the aid of their country\n"
++ " and pay their due taxes.";
+byte buf[] = source.getBytes();
+OutputStream f0 = new FileOutputStream("file1.txt");
+for (int i=0; i < buf.length; i += 2) {
+f0.write(buf[i]);
+}
+f0.close();
+OutputStream f1 = new FileOutputStream("file2.txt");
+f1.write(buf);
+f1.close();
+OutputStream f2 = new FileOutputStream("file3.txt");
+f2.write(buf,buf.length-buf.length/4,buf.length/4);
+f2.close();
+}
+}
+```
+
+Here are the contents of each file after running this program. First, file1.txt:
+```
+Nwi h iefralgo e
+t oet h i ftercuty n a hi u ae.
+```
+Next, file2.txt:
+```
+Now is the time for all good men
+to come to the aid of their country
+and pay their due taxes.
+```
+Finally, file3.txt:
+```
+nd pay their due taxes.
+```
+
+## The Character Streams
+While the byte stream classes provide sufficient functionality to handle any type of I/O
+operation, they cannot work directly with Unicode characters. Since one of the main purposes
+of Java is to support the “write once, run anywhere” philosophy, it was necessary to include
+direct I/O support for characters.
+### Reader
+Reader is an abstract class that defines Java’s model of streaming character input. It
+implements the Closeable and Readable interfaces. All of the methods in this class
+(except for markSupported( )) will throw an IOException on error conditions.
+### Writer
+Writer is an abstract class that defines streaming character output. It implements the Closeable,
+Flushable, and Appendable interfaces.
+### FileReader
+The FileReader class creates a Reader that you can use to read the contents of a file.
+```
+// Demonstrate FileReader.
+import java.io.*;
+class FileReaderDemo {
+public static void main(String args[]) throws IOException {
+FileReader fr = new FileReader("FileReaderDemo.java");
+BufferedReader br = new BufferedReader(fr);
+String s;
+while((s = br.readLine()) != null) {
+System.out.println(s);
+}
+fr.close();
+}
+}
+```
+### FileWriter
+FileWriter creates a Writer that you can use to write to a file. Creation of a FileWriter is not dependent on the file already existing. FileWriter will
+create the file before opening it for output when you create the object. In the case where you
+attempt to open a read-only file, an IOException will be thrown.
+```
+// Demonstrate FileWriter.
+import java.io.*;
+class FileWriterDemo {
+public static void main(String args[]) throws IOException {
+String source = "Now is the time for all good men\n"
++ " to come to the aid of their country\n"
++ " and pay their due taxes.";
+char buffer[] = new char[source.length()];
+source.getChars(0, source.length(), buffer, 0);
+FileWriter f0 = new FileWriter("file1.txt");
+for (int i=0; i < buffer.length; i += 2) {
+f0.write(buffer[i]);
+}
+f0.close();
+FileWriter f1 = new FileWriter("file2.txt");
+f1.write(buffer);
+f1.close();
+FileWriter f2 = new FileWriter("file3.txt");
+f2.write(buffer,buffer.length-buffer.length/4,buffer.length/4);
+f2.close();
+}
+}
+```
+### BufferedReader
+BufferedReader improves performance by buffering input. It has two constructors:
+```
+BufferedReader(Reader inputStream)
+BufferedReader(Reader inputStream, int bufSize)
+```
+The first form creates a buffered character stream using a default buffer size. In the second,
+the size of the buffer is passed in bufSize.
+### BufferedWriter
+A BufferedWriter is a Writer that buffers ouput. Using a BufferedWriter can increase
+performance by reducing the number of times data is actually physically written to the
+output stream.
+ABufferedWriter has these two constructors:
+```
+BufferedWriter(Writer outputStream)
+BufferedWriter(Writer outputStream, int bufSize)
+```
+The first form creates a buffered stream using a buffer with a default size. In the second, the
+size of the buffer is passed in bufSize.
+
+
 Various IO Stream Classes and their usages.
-Class Hierarchy of various File IO classes.
+## Class Hierarchy of various File IO classes.
+![file_io](https://user-images.githubusercontent.com/79684954/216005450-d27ecc46-3a23-4faa-9a22-ac12a025a140.png)
+
+
+
+
 
 # Java Stream API
 Lambda Expressions
@@ -890,9 +1527,93 @@ UnaryOperator and BinaryOperator
 Using Java Streams with Collections.
 
 # Serialization
-ObjectOutputStream and ObjectInputStream.
-Object Graphs.
-Using writeObject and readObject.
+## ObjectOutputStream and ObjectInputStream.
+### ObjectOutputStream
+The ObjectOutputStream class extends the OutputStream class and implements the
+ObjectOutput interface. It is responsible for writing objects to a stream. A constructor of
+this class is
+```
+ObjectOutputStream(OutputStream outStream) throws IOException
+```
+The argument outStream is the output stream to which serialized objects will be written.
+
+
+
+### ObjectInputStream
+The ObjectInputStream class extends the InputStream class and implements the ObjectInput
+interface. ObjectInputStream is responsible for reading objects from a stream. Aconstructor of
+this class is
+```
+ObjectInputStream(InputStream inStream) throws IOException
+```
+The argument inStream is the input stream from which serialized objects should be read.
+
+## writeObject() and readObject()
+* A FileOutputStream is created that refers to a file named “serial,” and an
+ObjectOutputStream is created for that file stream. The writeObject( ) method
+of ObjectOutputStream is then used to serialize our object. The object output
+stream is flushed and closed.
+* A FileInputStream is then created that refers to the file named “serial,” and
+an ObjectInputStream is created for that file stream. The readObject( ) method of
+ObjectInputStream is then used to deserialize our object. The object input stream
+is then closed.
+* Note that MyClass is defined to implement the Serializable interface. If this is not
+done, a NotSerializableException is thrown.
+```
+import java.io.*;
+public class SerializationDemo {
+public static void main(String args[]) {
+// Object serialization
+try {
+MyClass object1 = new MyClass("Hello", -7, 2.7e10);
+System.out.println("object1: " + object1);
+FileOutputStream fos = new FileOutputStream("serial");
+ObjectOutputStream oos = new ObjectOutputStream(fos);
+oos.writeObject(object1);
+oos.flush();
+oos.close();
+}
+catch(IOException e) {
+System.out.println("Exception during serialization: " + e);
+System.exit(0);
+}
+// Object deserialization
+try {
+MyClass object2;
+FileInputStream fis = new FileInputStream("serial");
+ObjectInputStream ois = new ObjectInputStream(fis);
+object2 = (MyClass)ois.readObject();
+ois.close();
+System.out.println("object2: " + object2);
+}
+catch(Exception e) {
+System.out.println("Exception during deserialization: " + e);
+System.exit(0);
+}
+}
+}
+
+class MyClass implements Serializable {
+String s;
+int i;
+double d;
+public MyClass(String s, int i, double d) {
+this.s = s;
+this.i = i;
+this.d = d;
+}
+public String toString() {
+return "s=" + s + "; i=" + i + "; d=" + d;
+}
+}
+```
+
+
+## Object Graphs.
+An Object Graph is the set of objects which will be serialized automatically, if the object which contains reference to them is serialized.
+In other words, we can say that when we serialize any object and if it contains any other object reference then JVM serializes the object and as well as its object references.
+* Note: In object graph every object should be serializable. If at-least one object is not serializable then we will get runtime execution saying NonSerializableExecution.
+
 
 # Inner Classes
 Regular Inner Classes
