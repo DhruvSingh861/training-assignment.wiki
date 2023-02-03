@@ -1518,13 +1518,118 @@ Various IO Stream Classes and their usages.
 
 
 # Java Stream API
-Lambda Expressions
-Functional Interfaces
-SupplierConsumer and BiConsumer
-Predicate and BiPredicate
-Function and BiFunction
-UnaryOperator and BinaryOperator
-Using Java Streams with Collections.
+## Lambda Expressions:
+* Java 8 introduced Lambda Expressions as a concise way of representing functional interfaces.
+* A lambda expression is an anonymous function that can be treated as an object.
+* They are used to pass behavior as a method argument.
+```
+// Define a functional interface
+interface MathOperation {
+  int operation(int a, int b);
+}
+
+// Define a lambda expression and assign it to a variable of the functional interface type
+MathOperation add = (a, b) -> a + b;
+
+// Use the lambda expression
+int result = add.operation(3, 4);
+System.out.println("Result: " + result); // Output: Result: 7
+
+```
+
+
+## Functional Interfaces:
+* A functional interface is an interface that has only one abstract method.
+* Java 8 comes with several functional interfaces, like Predicate, Function, Consumer, etc.
+* A lambda expression can be used to provide the implementation of the abstract method of a functional interface.
+```
+// Define a functional interface
+interface MyFunctionalInterface {
+  void process();
+}
+
+// Use the functional interface
+MyFunctionalInterface process = () -> System.out.println("Processing");
+process.process(); // Output: Processing
+```
+
+
+## Supplier, Consumer and BiConsumer:
+* Supplier is a functional interface that represents a function that returns a value without taking any argument.
+```
+// Use the Supplier functional interface
+Supplier<String> supplier = () -> "Supplier result";
+System.out.println(supplier.get()); // Output: Supplier result
+```
+* Consumer is a functional interface that represents a function that takes a single argument but doesn't return any value.
+```
+// Use the Consumer functional interface
+Consumer<String> consumer = (s) -> System.out.println("Consuming: " + s);
+consumer.accept("Consumer input"); // Output: Consuming: Consumer input
+```
+* BiConsumer is a functional interface that represents a function that takes two arguments but doesn't return any value.
+```
+// Use the BiConsumer functional interface
+BiConsumer<String, String> biConsumer = (s1, s2) -> System.out.println("Consuming: " + s1 + " and " + s2);
+biConsumer.accept("BiConsumer input 1", "BiConsumer input 2"); // Output: Consuming: BiConsumer input 1 and BiConsumer input 2
+```
+
+
+
+
+## Predicate and BiPredicate:
+* Predicate is a functional interface that represents a function that takes one argument and returns a boolean value.
+```
+// Use the Predicate functional interface
+Predicate<Integer> isEven = (i) -> i % 2 == 0;
+System.out.println(isEven.test(4)); // Output: true
+```
+
+* BiPredicate is a functional interface that represents a function that takes two arguments and returns a boolean value.
+```
+// Use the BiPredicate functional interface
+BiPredicate<Integer, Integer> isGreater = (i1, i2) -> i1 > i2;
+System.out.println(isGreater.test(4, 2)); //
+```
+
+## Function and BiFunction:
+* Function is a functional interface that represents a function that takes one argument and returns a value.
+```
+// Use the Function functional interface
+Function<Integer, String> intToString = (i) -> Integer.toString(i);
+System.out.println(intToString.apply(123)); // Output: 123
+```
+
+* BiFunction is a functional interface that represents a function that takes two arguments and returns a
+```
+// Use the BiFunction functional interface
+BiFunction<Integer, Integer, String> sumToString = (i1, i2) -> Integer.toString(i1 + i2);
+System.out.println(sumToString.apply(2, 3)); // Output: 5
+```
+## UnaryOperator and BinaryOperator
+* BinaryOperator is a special type of functional interface that extends the `BiFunction` interface and operates on two values of the same type.
+```
+// Use the BinaryOperator functional interface
+BinaryOperator<Integer> max = (i1, i2) -> Math.max(i1, i2);
+System.out.println(max.apply(5, 3)); // Output: 5
+```
+
+## Using Java Streams with Collections:
+* Java Streams provide a way to process data in a functional way, including processing collections.
+```
+// Create a list of integers
+List<Integer> numbers = Arrays.asList(1, 2, 3, 4, 5);
+
+// Use the stream API to filter and map the elements in the list
+List<Integer> filteredAndSquared = numbers.stream()
+.filter(n -> n % 2 == 0)
+.map(n -> n * n)
+.collect(Collectors.toList());
+
+System.out.println(filteredAndSquared); // Output: [4, 16]
+```
+
+
 
 # Serialization
 ## ObjectOutputStream and ObjectInputStream.
@@ -1615,24 +1720,228 @@ In other words, we can say that when we serialize any object and if it contains 
 * Note: In object graph every object should be serializable. If at-least one object is not serializable then we will get runtime execution saying NonSerializableExecution.
 
 
-# Inner Classes
-Regular Inner Classes
-Method-Local Inner Class
-Anonymous Inner Class
-Static Inner Class
-
 # Threads
-Creating Threads and starting.
-Thread States.
-Sleep, notify, notifyAll, yield, join methods.
-Synchronization.
-Locks.
-Thread Interaction.Primitive Type	Wrapper class
-boolean	[Boolean](https://www.javatpoint.com/java-boolean)
-char	[Character](https://www.javatpoint.com/post/java-character)
-byte	[Byte](https://www.javatpoint.com/java-byte)
-short	[Short](https://www.javatpoint.com/java-short)
-int	[Integer](https://www.javatpoint.com/java-integer)
-long	[Long](https://www.javatpoint.com/java-long)
-float	[Float](https://www.javatpoint.com/java-float)
-double	[Double](https://www.javatpoint.com/java-double)
+* The Java run-time system depends on threads for many things, and all the class libraries
+are designed with multithreading in mind. In fact, Java uses threads to enable the entire
+environment to be asynchronous. This helps reduce inefficiency by preventing the waste
+of CPU cycles.
+* The benefit of Java’s multithreading is that the main loop/polling mechanism is eliminated.
+One thread can pause without stopping other parts of your program. For example, the idle
+time created when a thread reads data from a network or waits for user input can be utilized
+elsewhere. Multithreading allows animation loops to sleep for a second between each frame
+without causing the whole system to pause. When a thread blocks in a Java program, only
+the single thread that is blocked pauses. All other threads continue to run.
+## Thread Priorities
+Java assigns to each thread a priority that determines how that thread should be treated
+with respect to the others. Thread priorities are integers that specify the relative priority
+of one thread to another. As an absolute value, a priority is meaningless; a higher-priority
+thread doesn’t run any faster than a lower-priority thread if it is the only thread running.
+Instead, a thread’s priority is used to decide when to switch from one running thread to
+the next. This is called a context switch. The rules that determine when a context switch
+takes place are simple:
+* A thread can voluntarily relinquish control. This is done by explicitly yielding, sleeping,
+or blocking on pending I/O. In this scenario, all other threads are examined, and the
+highest-priority thread that is ready to run is given the CPU.
+* A thread can be preempted by a higher-priority thread. In this case, a lower-priority thread
+that does not yield the processor is simply preempted—no matter what it is doing—
+by a higher-priority thread. Basically, as soon as a higher-priority thread wants to
+run, it does. This is called preemptive multitasking.
+## The Thread Class and the Runnable Interface
+* Java’s multithreading system is built upon the Thread class, its methods, and its companion
+interface, Runnable. Thread encapsulates a thread of execution. Since you can’t directly refer
+to the ethereal state of a running thread, you will deal with it through its proxy, the Thread
+instance that spawned it. To create a new thread, your program will either extend Thread or
+implement the Runnable interface.
+* The Thread class defines several methods that help manage threads. The ones that will
+be used in this chapter are shown here:
+### Method Meaning
+* getName : Obtain a thread’s name.
+* getPriority : Obtain a thread’s priority.
+* isAlive : Determine if a thread is still running.
+* join : Wait for a thread to terminate.
+* run : Entry point for the thread.
+* sleep : Suspend a thread for a period of time.
+* start : Start a thread by calling its run method.
+## The Main Thread
+* When a Java program starts up, one thread begins running immediately. This is usually
+called the main thread of your program, because it is the one that is executed when your
+program begins. The main thread is important for two reasons:
+1. It is the thread from which other “child” threads will be spawned.
+2. Often, it must be the last thread to finish execution because it performs various
+shutdown actions.
+* Although the main thread is created automatically when your program is started, it can
+be controlled through a Thread object. To do so, you must obtain a reference to it by calling
+the method currentThread( ), which is a public static member of Thread. Its general form is
+shown here:
+```
+static Thread currentThread( )
+```
+This method returns a reference to the thread in which it is called. Once you have a reference
+to the main thread, you can control it just like any other thread.
+
+## Creating Threads and starting.
+In the most general sense, you create a thread by instantiating an object of type Thread.
+Java defines two ways in which this can be accomplished:
+* You can implement the Runnable interface.
+* You can extend the Thread class, itself.
+### Implementing Runnable
+* The easiest way to create a thread is to create a class that implements the Runnable interface.
+Runnable abstracts a unit of executable code. You can construct a thread on any object that
+implements Runnable. To implement Runnable, a class need only implement a single method
+called run(), which is declared like this:
+```
+public void run( )
+```
+* Inside run(), you will define the code that constitutes the new thread. It is important to
+understand that run() can call other methods, use other classes, and declare variables, just
+like the main thread can. The only difference is that run( ) establishes the entry point for
+another, concurrent thread of execution within your program. This thread will end when
+run() returns.
+* After you create a class that implements Runnable, you will instantiate an object of type
+Thread from within that class. Thread defines several constructors. The one that we will use
+is shown here:
+```
+Thread(Runnable threadOb, String threadName)
+```
+In this constructor, threadOb is an instance of a class that implements the Runnable interface.
+
+### The second way to create a thread is to create a new class that extends Thread, and then to
+create an instance of that class. The extending class must override the run( ) method, which
+is the entry point for the new thread. It must also call start( ) to begin execution of the new
+thread. Here is the preceding program rewritten to extend Thread:
+```
+// Create a second thread by extending Thread
+class NewThread extends Thread {
+NewThread() {
+// Create a new, second thread
+super("Demo Thread");
+System.out.println("Child thread: " + this);
+start(); // Start the thread
+}
+// This is the entry point for the second thread.
+public void run() {
+try {
+for(int i = 5; i > 0; i--) {
+System.out.println("Child Thread: " + i);
+Thread.sleep(500);
+}
+} catch (InterruptedException e) {
+System.out.println("Child interrupted.");
+}
+System.out.println("Exiting child thread.");
+}
+}
+class ExtendThread {
+public static void main(String args[]) {
+new NewThread(); // create a new thread
+try {
+for(int i = 5; i > 0; i--) {
+System.out.println("Main Thread: " + i);
+Thread.sleep(1000);
+}
+} catch (InterruptedException e) {
+System.out.println("Main thread interrupted.");
+}
+System.out.println("Main thread exiting.");
+}
+}
+```
+## Using isAlive( ) and join( )
+often you will want the main thread to finish last. In the preceding examples,
+this is accomplished by calling sleep( ) within main( ), with a long enough delay to ensure
+that all child threads terminate prior to the main thread. However, this is hardly a satisfactory
+solution, and it also raises a larger question: How can one thread know when another thread
+has ended? Fortunately, Thread provides a means by which you can answer this question.
+
+* Two ways exist to determine whether a thread has finished. First, you can call isAlive( )
+on the thread. This method is defined by Thread, and its general form is shown here:
+```
+final boolean isAlive( )
+``
+* The isAlive( ) method returns true if the thread upon which it is called is still running. It returns
+false otherwise.
+* While isAlive( ) is occasionally useful, the method that you will more commonly use to
+wait for a thread to finish is called join( ), shown here:
+```
+final void join( ) throws InterruptedException
+```
+* This method waits until the thread on which it is called terminates. Its name comes from the
+concept of the calling thread waiting until the specified thread joins it. Additional forms of
+join( ) allow you to specify a maximum amount of time that you want to wait for the specified
+thread to terminate.
+
+
+## Synchronization
+* When two or more threads need access to a shared resource, they need some way to ensure
+that the resource will be used by only one thread at a time. The process by which this is
+achieved is called synchronization. As you will see, Java provides unique, language-level
+support for it.
+* Key to synchronization is the concept of the monitor (also called a semaphore). A monitor
+is an object that is used as a mutually exclusive lock, or mutex. Only one thread can own a
+monitor at a given time. When a thread acquires a lock, it is said to have entered the monitor.
+All other threads attempting to enter the locked monitor will be suspended until the first
+thread exits the monitor. These other threads are said to be waiting for the monitor. A thread
+that owns a monitor can reenter the same monitor if it so desires.
+* You can synchronize your code in either of two ways. Both involve the use of the
+synchronized keyword
+
+### Using Synchronized Methods
+* Synchronization is easy in Java, because all objects have their own implicit monitor associated
+with them. To enter an object’s monitor, just call a method that has been modified with the
+synchronized keyword.
+* you must serialize access to call( ). That is, you must restrict its
+access to only one thread at a time. To do this, you simply need to precede call( )’s definition
+with the keyword synchronized
+
+### The synchronized Statement
+While creating synchronized methods within classes that you create is an easy and effective
+means of achieving synchronization, it will not work in all cases. To understand why, consider
+the following. Imagine that you want to synchronize access to objects of a class that was not
+designed for multithreaded access. That is, the class does not use synchronized methods.
+Further, this class was not created by you, but by a third party, and you do not have access
+to the source code. Thus, you can’t add synchronized to the appropriate methods within
+the class. How can access to an object of this class be synchronized? Fortunately, the solution
+to this problem is quite easy: You simply put calls to the methods defined by this class inside
+a synchronized block.
+* This is the general form of the synchronized statement:
+```
+synchronized(object) {
+// statements to be synchronized
+}
+```
+## Suspending, Resuming, and Stopping Threads
+Sometimes, suspending execution of a thread is useful. For example, a separate thread can
+be used to display the time of day. If the user doesn’t want a clock, then its thread can be
+suspended. Whatever the case, suspending a thread is a simple matter. Once suspended,
+restarting the thread is also a simple matter.
+The mechanisms to suspend, stop, and resume threads differ between early versions of
+Java, such as Java 1.0, and modern versions, beginning with Java 2. Although you should
+use the modern approach for all new code, you still need to understand how these operations
+were accomplished for earlier Java environments. For example, you may need to update or
+maintain older, legacy code. You also need to understand why a change was made. For these
+reasons, the next section describes the original way that the execution of a thread was controlled,
+followed by a section that describes the modern approach.
+
+## The Modern Way of Suspending, Resuming, and Stopping Threads
+While the suspend( ), resume( ), and stop( ) methods defined by Thread seem to be a perfectly
+reasonable and convenient approach to managing the execution of threads, they must not
+be used for new Java programs. Here’s why. The suspend( ) method of the Thread class was
+deprecated by Java 2 several years ago. This was done because suspend( ) can sometimes
+cause serious system failures. Assume that a thread has obtained locks on critical data
+structures. If that thread is suspended at that point, those locks are not relinquished. Other
+threads that may be waiting for those resources can be deadlocked.
+* The resume( ) method is also deprecated. It does not cause problems, but cannot be
+used without the suspend( ) method as its counterpart.
+* The stop( ) method of the Thread class, too, was deprecated by Java 2. This was done
+because this method can sometimes cause serious system failures. Assume that a thread is
+writing to a critically important data structure and has completed only part of its changes.
+If that thread is stopped at that point, that data structure might be left in a corrupted state.
+* Because you can’t now use the suspend( ), resume( ), or stop( ) methods to control a
+thread, you might be thinking that no way exists to pause, restart, or terminate a thread.
+But, fortunately, this is not true. Instead, a thread must be designed so that the run( ) method
+periodically checks to determine whether that thread should suspend, resume, or stop its
+own execution. Typically, this is accomplished by establishing a flag variable that indicates
+the execution state of the thread. As long as this flag is set to “running,” the run( ) method
+must continue to let the thread execute. If this variable is set to “suspend,” the thread must
+pause. If it is set to “stop,” the thread must terminate. Of course, a variety of ways exist in
+which to write such code, but the central theme will be the same for all programs.
