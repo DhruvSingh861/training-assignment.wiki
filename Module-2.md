@@ -1857,7 +1857,7 @@ has ended? Fortunately, Thread provides a means by which you can answer this que
 on the thread. This method is defined by Thread, and its general form is shown here:
 ```
 final boolean isAlive( )
-``
+```
 * The isAlive( ) method returns true if the thread upon which it is called is still running. It returns
 false otherwise.
 * While isAlive( ) is occasionally useful, the method that you will more commonly use to
