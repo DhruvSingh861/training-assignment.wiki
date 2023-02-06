@@ -1518,6 +1518,46 @@ Various IO Stream Classes and their usages.
 
 
 # Java Stream API
+* when you want to work with lot of data and want to use multiple threads, Its always better to have immutable data.
+* in java 8, we got a concept called stream.
+* we got stream() as well as parallelStream().
+* When we got huge amount of data and you want to do the processing using multiple threads, you can use parallelStream() and the beauty is that you don't have to create parallel threads, java will handle that for you.
+* stream() method will returan you a stream object.
+* Once we consume the stream we can not use it again. (i.e. we can't use it again).
+* You can use the map() method of Stream class to perform the operation on data. operation like double the value, Subtract the value etc.
+* Example to double the value using Stream.
+```
+List<Integer> nums=Arrays.asList(54,6,35,24,3);
+Stream<Integer> data=nums.stream().map(n -> 2*n);
+data.forEach(n -> System.out.println(n));
+```
+* if you want to perform above operation to only odd number then use filter()->
+```
+Stream<Integer> data=nums.stream().filter(n -> n/2==1).map(n -> 2*n).forEach(n -> System.out.println(n));
+```
+* the filter in above line takes an object of pridicate (i.e. it return boolean value in filter).
+* What if we don't want to use the lamda function in this filter() method then we can create an object of Predicate ->
+```
+Predicate<Integer> predi=new Predicate<Integer>(){
+@Overide
+public boolean test(Integer n){
+return (n%2==1);
+}
+}
+Stream<Integer> data=nums.stream().filter(predi).map(n -> 2*n).forEach(n -> System.out.println(n));
+```
+* if you want to sort it also, then ->
+```
+Stream<Integer> data=nums.stream().sorted().filter(n -> n/2==1).map(n -> 2*n).forEach(n -> System.out.println(n));
+```
+* Now instead of printing we want ot add all the values we can use reduce() method.
+```
+int sum=nums.stream().filter(predi).map(n -> 2*n).reduce(0, (c,e) -> c+e);
+```
+* Sometimes your values are dependent upon previous or earlier opertation in that case don't use parallelStream.
+
+
+
 ## Lambda Expressions:
 * Java 8 introduced Lambda Expressions as a concise way of representing functional interfaces.
 * A lambda expression is an anonymous function that can be treated as an object.
@@ -1579,6 +1619,7 @@ biConsumer.accept("BiConsumer input 1", "BiConsumer input 2"); // Output: Consum
 
 ## Predicate and BiPredicate:
 * Predicate is a functional interface that represents a function that takes one argument and returns a boolean value.
+* It has a method called test() and this test returns true or false.
 ```
 // Use the Predicate functional interface
 Predicate<Integer> isEven = (i) -> i % 2 == 0;
