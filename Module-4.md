@@ -16,7 +16,15 @@
 * Due to its pure nature, FP is ideally suited for analyzing extensive data sets and machine learning. Pure functions will always generate the same results, with no outside values to influence the final results. 
 
 * Algorithms created using FP can also quickly identify and correct errors. Many programmers and software developers would rather work with a programming paradigm that is easy to debug because of its pure functions. 
-* “Functional programming languages provide two new kinds of glue — higher-order functions and lazy evaluation. Using these glues, one can modularize programs in new and useful ways,” Hughes notes in his paper. 
+* “Functional programming languages provide two new kinds of glue — higher-order functions and lazy evaluation. Using these glues, one can modularize programs in new and useful ways,” Hughes notes in his paper.
+
+## Advantages of Functional Programming
+* Modularity – As previously mentioned, functional programming is highly modular. This makes the resulting code shorter and easier to read. Anyone who has tried to decipher monolithic code would appreciate the simplicity. 
+* You can implement lambda calculus in the program – You can use this to solve complex problems. 
+* Contains many functional constructs – These include lazy map, lazy evaluation, and lists.
+* Some programming languages support nested functions – This significantly improves the maintainability of the code.
+* Problems are easier to pinpoint and solve – FP’s reliance on pure functions makes debugging and unit testing easier. Pure functions also prevent confusing issues and errors from developing in the code.
+* Keeps concurrency safe – Code is thread-safe when no two concurrent processes try to access the same data simultaneously. This bug is a race condition. Since pure functions never share a state with other sections of the program, race conditions can’t occur. 
 
 ## Pure Functions
 * Pure functions are functions that, given a specific input, will always return the same output. Pure functions are designed to not cause any side effects—for example, writing to the console, modifying an object, reassigning a variable, etc.
