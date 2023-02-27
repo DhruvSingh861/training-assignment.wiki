@@ -26,6 +26,31 @@
 * Problems are easier to pinpoint and solve – FP’s reliance on pure functions makes debugging and unit testing easier. Pure functions also prevent confusing issues and errors from developing in the code.
 * Keeps concurrency safe – Code is thread-safe when no two concurrent processes try to access the same data simultaneously. This bug is a race condition. Since pure functions never share a state with other sections of the program, race conditions can’t occur. 
 
+
+
+## Difference between functional programing and Object Oriented programing.
+<html>
+<body>
+<!--StartFragment--><figure class="table" style="box-sizing: border-box; margin: 0px; padding: 0px; border: 0px; font-size: 17px; vertical-align: baseline; display: block; text-align: justify; color: rgb(39, 50, 57); font-family: urw-din, sans-serif; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: 0.162px; orphans: 2; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;">
+
+Functional Programming | Object Oriented Programming
+-- | --
+This programming paradigm emphasizes on the use of functions where each function performs a specific task. | This programming paradigm is based on object oriented concept. Classes are used where instance of objects are created
+Fundamental elements used are variables and functions.The data in the functions are immutable(cannot be changed after creation). | Fundamental elements used are objects and methods and the data used here are mutable data.
+Importance is not given to data but to functions. | Importance is given to data rather than procedures.
+It follows declarative programming model. | It follows imperative programming model.
+It uses recursion for iteration. | It uses loops for iteration.
+It is parallel programming supported. | It does not support parallel programming.
+The statements in this programming paradigm does not need to follow a particular order while execution. | The statements in this programming paradigm need to follow an order i.e., bottom up approach while execution.
+Does not have any access specifier. | Has three access specifiers namely, Public, Private and Protected.
+To add new data and functions is not so easy. | Provides an easy way to add new data and functions.
+No data hiding is possible. Hence, Security is not possible. | Provides data hiding. Hence, secured programs are possible.
+
+</figure><div class="textBasedMannualAds_2" style="box-sizing: border-box; margin: 0px 0px 8px; padding: 5px; border: 0px; font-size: 12pt; vertical-align: baseline; background-color: var(--gfg-body-color); border-radius: 4px; min-height: 90px; color: rgb(39, 50, 57); font-family: urw-din, sans-serif; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: 0.162px; orphans: 2; text-align: left; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;"><br class="Apple-interchange-newline"><!--EndFragment-->
+</body>
+</html>
+
+
 ## Pure Functions
 * Pure functions are functions that, given a specific input, will always return the same output. Pure functions are designed to not cause any side effects—for example, writing to the console, modifying an object, reassigning a variable, etc.
 * The same input always gives the same output (idempotence), and has no side effects.
