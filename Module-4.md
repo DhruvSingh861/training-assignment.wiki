@@ -7,6 +7,11 @@
 
 
 
+## Types of Programing Paradigm
+![types of programing paradigm](https://user-images.githubusercontent.com/79684954/221484887-72d2ff7b-10bd-4c2e-81ef-34312e82d52c.JPG)
+
+
+
 ## Pure Functions
 * Pure functions are functions that, given a specific input, will always return the same output. Pure functions are designed to not cause any side effects—for example, writing to the console, modifying an object, reassigning a variable, etc.
 * The same input always gives the same output (idempotence), and has no side effects.
@@ -286,7 +291,15 @@ add20(2); // Returns 22
 ```
 Currying can also make your code easier to refactor. You don't have to change multiple places where you are passing in the wrong function arguments – just the one place, where you bound the first function call to the wrong argument.
 
-## csdcfdsafcad
+## Functors
+* A Functor is a container which can be mapped upon by a Unary function.
+* When I say mapped upon, I mean that this container can be treated with a special function(say fmap or map) which applies any unary function to every content of this container and returns a container with the resulting values as its contents.
+* Arrays in javascript is a perfect example of functors with special funtion called map.
+```
+[1,2,3,4].map(multiplyBy2)//=> [2,4,6,8]
+```
+* A map will not change the type of the container but it can change the type of its contents.
+* a function, when called, returns a value. So in a way, it is containing our value, the only difference is that the value is dynamically computed.
 
 
 
