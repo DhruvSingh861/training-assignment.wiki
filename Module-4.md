@@ -10,7 +10,13 @@
 ## Types of Programing Paradigm
 ![types of programing paradigm](https://user-images.githubusercontent.com/79684954/221484887-72d2ff7b-10bd-4c2e-81ef-34312e82d52c.JPG)
 
+## Why Functional Programming Matters ?
+* While FP has generally been less popular than object-oriented programming, it has grown in popularity in recent years due to the rise of machine learning and big data. Functional programming is notable for its ability to efficiently parallelize pure functions. Code for data analysis workflows and tasks is easier to analyze, test, and maintain using the functional programming paradigm.
 
+* Due to its pure nature, FP is ideally suited for analyzing extensive data sets and machine learning. Pure functions will always generate the same results, with no outside values to influence the final results. 
+
+* Algorithms created using FP can also quickly identify and correct errors. Many programmers and software developers would rather work with a programming paradigm that is easy to debug because of its pure functions. 
+* “Functional programming languages provide two new kinds of glue — higher-order functions and lazy evaluation. Using these glues, one can modularize programs in new and useful ways,” Hughes notes in his paper. 
 
 ## Pure Functions
 * Pure functions are functions that, given a specific input, will always return the same output. Pure functions are designed to not cause any side effects—for example, writing to the console, modifying an object, reassigning a variable, etc.
