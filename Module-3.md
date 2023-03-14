@@ -304,6 +304,54 @@ SELECT * FROM employee_details WHERE department = 'Sales';
 ```
 
 
+## MySQL Conditions
+In MySQL, conditions are used to filter records from a table based on specific criteria. Here are some common conditions in MySQL:
+
+### MySQL AND:
+* The AND operator is used to combine two or more conditions, and all conditions must be true for the record to be included in the result set.
+* The syntax for the AND operator is SELECT column_name(s) FROM table_name WHERE condition1 AND condition2.
+
+### MySQL OR:
+* The OR operator is used to combine two or more conditions, and at least one condition must be true for the record to be included in the result set.
+* The syntax for the OR operator is SELECT column_name(s) FROM table_name WHERE condition1 OR condition2.
+
+### MySQL LIKE:
+* The LIKE operator is used to search for a pattern in a column.
+* The syntax for the LIKE operator is SELECT column_name(s) FROM table_name WHERE column_name LIKE pattern.
+
+### MySQL IN:
+* The IN operator is used to specify multiple values for a column in a condition.
+* The syntax for the IN operator is SELECT column_name(s) FROM table_name WHERE column_name IN (value1, value2, ...)
+
+### MySQL ANY:
+* The ANY operator is used to compare a value with multiple values returned by a subquery.
+* The syntax for the ANY operator is SELECT column_name(s) FROM table_name WHERE column_name operator ANY (subquery).
+
+### MySQL EXISTS:
+* The EXISTS operator is used to check if a subquery returns any rows.
+* The syntax for the EXISTS operator is SELECT column_name(s) FROM table_name WHERE EXISTS (subquery).
+
+### MySQL NOT:
+* The NOT operator is used to negate a condition.
+* The syntax for the NOT operator is SELECT column_name(s) FROM table_name WHERE NOT condition.
+
+### MySQL Not Equal:
+* The != or <> operator is used to compare two values and returns true if they are not equal.
+* The syntax for the Not Equal operator is SELECT column_name(s) FROM table_name WHERE column_name != value or SELECT column_name(s) FROM table_name WHERE column_name <> value.
+
+### MySQL IS NULL:
+* The IS NULL operator is used to check if a column value is NULL.
+* The syntax for the IS NULL operator is SELECT column_name(s) FROM table_name WHERE column_name IS NULL.
+
+### MySQL IS NOT NULL:
+* The IS NOT NULL operator is used to check if a column value is not NULL.
+* The syntax for the IS NOT NULL operator is SELECT column_name(s) FROM table_name WHERE column_name IS NOT NULL.
+
+### MySQL BETWEEN:
+* The BETWEEN operator is used to select values within a range.
+* The syntax for the BETWEEN operator is SELECT column_name(s) FROM table_name WHERE column_name BETWEEN value1 AND value2.
+
+
 
 ## Clauses in mysql
 MySQL clauses are keywords or statements that modify the behavior of SQL statements in MySQL. Here are some common MySQL clauses:
