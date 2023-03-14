@@ -237,8 +237,14 @@ INNER JOIN departments ON employees.department_id = departments.id;
 SELECT * FROM employee_details WHERE department = 'Sales';
 ```
 
-### 
+##  Scenerios where mysql subqueries gives better performance than joins
+* Filtering on aggregated data: If you need to filter data based on an aggregate function like SUM or COUNT, using a subquery can be more efficient. For example, if you want to find all customers who have placed more than 10 orders, you can use a subquery to first aggregate the number of orders per customer and then filter based on that value.
 
+* Limiting the result set: If you only need to retrieve a small subset of data from a large table, using a subquery can be more efficient. For example, if you need to find the top 10 products based on their sales, you can use a subquery to first rank the products and then retrieve only the top 10.
+
+* Complex queries: If you have a complex query that involves multiple conditions, subqueries can be more efficient than joins. This is because subqueries allow you to break down the query into smaller, more manageable pieces. For example, if you need to find all customers who have placed an order in the last 30 days and who have also purchased a product in the last 60 days, you can use subqueries to filter on each condition separately.
+
+* Non-relational data: If you need to retrieve data from non-relational data sources, such as flat files or other non-SQL databases, using subqueries can be more efficient. This is because subqueries allow you to integrate the data from these sources into your SQL queries.
 
 
 
