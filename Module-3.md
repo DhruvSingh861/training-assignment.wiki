@@ -214,8 +214,18 @@ OR,
 mysql> DROP TABLE  schema_name.table_name; 
 ```
 ### Table Locking
+Table locking in MySQL is a mechanism used to ensure that only one transaction at a time can modify a particular table. When a transaction modifies a table, it acquires a lock on the table to prevent other transactions from modifying it at the same time. This is important to maintain data consistency and prevent conflicts between transactions.
+
+* There are two types of table locks in MySQL:
+1. shared locks - Shared locks are used when a transaction wants to read from a table
+2. exclusive locks - exclusive locks are used when a transaction wants to modify a table.
 
 
+### Read vs. Write Lock
+* Read lock is similar to "shared" locks because multiple threads can acquire it at the same time.
+* Write lock is an "exclusive" locks because another thread cannot read it.
+* We cannot provide read and write locks both on the table at the same time.
+* Read lock has a low priority than Write lock, which ensures that updates are made as soon as possible.
 
 
 
