@@ -214,11 +214,23 @@ OR,
 mysql> DROP TABLE  schema_name.table_name; 
 ```
 ### Table Locking
-Table locking in MySQL is a mechanism used to ensure that only one transaction at a time can modify a particular table. When a transaction modifies a table, it acquires a lock on the table to prevent other transactions from modifying it at the same time. This is important to maintain data consistency and prevent conflicts between transactions.
+Table locking in MySQL is a mechanism used to ensure that only one transaction at a time can modify a particular table. When a transaction modifies a table, it acquires a lock on the table to prevent other transactions from modifying it at the same time. This is important to maintain data consistency and prevent conflicts between transactions.  
+A lock is a mechanism associated with a table used to restrict the unauthorized access of the data in a table. MySQL allows a client session to acquire a table lock explicitly to cooperate with other sessions to access the table's data. MySQL also allows table locking to prevent it from unauthorized modification into the same table during a specific period.
 
-* There are two types of table locks in MySQL:
-1. shared locks - Shared locks are used when a transaction wants to read from a table
-2. exclusive locks - exclusive locks are used when a transaction wants to modify a table.
+* MySQL provides two types of locks onto the table, which are:
+1. READ LOCK: This lock allows a user to only read the data from a table.  
+* At the same time, MySQL allows multiple sessions to acquire a READ lock for a table. And all other sessions can read the table without acquiring the lock.  
+* If the session holds the READ lock on a table, they cannot perform a write operation on it. It is because the READ lock can only read data from the table. All other sessions that do not acquire a READ lock are not able to write data into the table without releasing the READ lock. The write operations go into the waiting states until we have not released the READ lock.  
+```
+mysql> LOCK TABLE info_table READ; 
+```  
+
+2. WRITE LOCK: This lock allows a user to do both reading and writing into a table.
+* It is the session that holds the lock of a table and can read and write data both from the table.  
+* It is the only session that accesses the table by holding a lock. And all other sessions cannot access the data of the table until the WRITE lock is released.  
+```
+mysql> LOCK TABLE info_table WRITE; 
+```
 
 
 ### Read vs. Write Lock
@@ -247,6 +259,58 @@ INNER JOIN departments ON employees.department_id = departments.id;
 SELECT * FROM employee_details WHERE department = 'Sales';
 ```
 
+## Joins in mysql
+Joins are used to combine data from two or more tables based on a related column between them. In MySQL, there are different types of joins, each with its own syntax and purpose.
+
+* INNER JOIN:
+The INNER JOIN keyword returns only the rows that have matching values in both tables based on the join condition specified after the ON keyword. Here's an example syntax:
+```
+SELECT table1.column1, table2.column2
+FROM table1
+INNER JOIN table2
+ON table1.column = table2.column;
+```
+
+* LEFT JOIN:
+The LEFT JOIN keyword returns all the rows from the left table, and the matching rows from the right table. If there are no matching rows in the right table, the result set will contain NULL values for the columns of the right table. Here's an example syntax:
+```
+SELECT table1.column1, table2.column2
+FROM table1
+LEFT JOIN table2
+ON table1.column = table2.column;
+```
+
+* RIGHT JOIN:
+The RIGHT JOIN keyword returns all the rows from the right table, and the matching rows from the left table. If there are no matching rows in the left table, the result set will contain NULL values for the columns of the left table. Here's an example syntax:
+```
+SELECT table1.column1, table2.column2
+FROM table1
+RIGHT JOIN table2
+ON table1.column = table2.column;
+```
+
+* SELF JOIN:
+A self-join in MySQL is a join where a table is joined with itself. This is useful when we want to compare two or more rows within the same table. 
+To perform a self-join in MySQL, we need to use aliases to give different names to the same table within the same query. Here's an example syntax for a self-join:
+```
+SELECT a.column1, b.column2
+FROM table a
+JOIN table b ON a.related_column = b.related_column
+WHERE a.some_condition = some_value
+```
+* CROSS JOIN:
+The CROSS JOIN keyword returns the Cartesian product of the two tables, i.e., all possible combinations of rows from the two tables. Here's an example syntax:
+```
+SELECT table1.column1, table2.column2
+FROM table1
+CROSS JOIN table2;
+```  
+
+Joining tables can be a computationally expensive operation, especially if the tables being joined are large. To optimize performance, it's important to design the database schema and queries in a way that minimizes the need for joins, and to use indexes and query optimization techniques like query caching and query profiling.
+
+
+
+
 ##  Scenerios where mysql subqueries gives better performance than joins
 * Filtering on aggregated data: If you need to filter data based on an aggregate function like SUM or COUNT, using a subquery can be more efficient. For example, if you want to find all customers who have placed more than 10 orders, you can use a subquery to first aggregate the number of orders per customer and then filter based on that value.
 
@@ -257,5 +321,26 @@ SELECT * FROM employee_details WHERE department = 'Sales';
 * Non-relational data: If you need to retrieve data from non-relational data sources, such as flat files or other non-SQL databases, using subqueries can be more efficient. This is because subqueries allow you to integrate the data from these sources into your SQL queries.
 
 
+
+## (where on cartesian product) VS (on with joins).
+* in general, using an explicit join with the ON keyword is more efficient than performing a Cartesian product and then filtering the results with a WHERE clause. This is because the ON keyword allows the database engine to optimize the join operation, whereas the WHERE clause is applied after the Cartesian product has already been generated, potentially resulting in a much larger result set that needs to be filtered.
+```
+-- Using an explicit join with ON
+SELECT *
+FROM table1
+JOIN table2 ON table1.column = table2.column
+WHERE table1.some_column = 'some_value';
+
+
+-- Using a Cartesian product and filtering with WHERE
+SELECT *
+FROM table1, table2
+WHERE table1.column = table2.column
+AND table1.some_column = 'some_value';
+```
+
+* In the first query, the join condition is specified explicitly with the ON keyword, allowing the database engine to optimize the join operation. Then, the WHERE clause is applied to the result set, further filtering the results.
+
+* In the second query, a Cartesian product is generated with a comma-separated list of tables, and then the WHERE clause is used to filter the results. This can result in a much larger intermediate result set, especially if the tables being joined are large.
 
 
