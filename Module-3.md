@@ -6,6 +6,38 @@
 1. MySQL Command Line Client
 2. MySQL Workbench
 
+
+
+## Keys in mysql
+In MySQL, keys are used to uniquely identify records in a table and establish relationships between tables. Here are some common types of keys in MySQL:
+
+### Unique Key:
+* A unique key is a key that ensures that each value in a column or a combination of columns is unique.
+* The syntax for creating a unique key is CREATE TABLE table_name (column1 datatype, column2 datatype, ..., unique key_name(key_column)).
+
+### Primary Key:
+* A primary key is a unique key that identifies each record in a table.
+* A primary key cannot contain NULL values, and a table can have only one primary key.
+* The syntax for creating a primary key is CREATE TABLE table_name (column1 datatype, column2 datatype, ..., primary key_name(key_column)).
+
+### Foreign Key:
+* A foreign key is a key that establishes a relationship between two tables.
+* A foreign key in one table refers to the primary key in another table.
+* The syntax for creating a foreign key is CREATE TABLE table_name (column1 datatype, column2 datatype, ..., foreign key_name(key_column) references other_table_name(other_key_column)).
+
+### Composite Key:
+* A composite key is a key that consists of two or more columns.
+* A composite key can be used to ensure uniqueness based on a combination of values.
+* The syntax for creating a composite key is CREATE TABLE table_name (column1 datatype, column2 datatype, ..., primary key_name(key_column1, key_column2)).
+
+
+
+
+
+
+
+
+
 ## Normalization
 * Normalization is the process of organizing data in a relational database to reduce redundancy and dependency. It is a technique used to eliminate data anomalies and improve database efficiency.
 * Normalization helps to ensure data consistency and integrity in a database, as well as improving database performance and reducing storage requirements. However, excessive normalization can lead to increased complexity and decreased performance, so it is important to find the right balance between normalization and denormalization for each specific use case.
@@ -258,6 +290,37 @@ INNER JOIN departments ON employees.department_id = departments.id;
 ```
 SELECT * FROM employee_details WHERE department = 'Sales';
 ```
+
+
+## Control Flow Functions
+In MySQL, control flow functions are used to execute different actions based on the results of logical conditions or comparisons. Here are some common control flow functions in MySQL:
+
+### IF(): 
+* The IF() function is used to execute different actions based on a specified condition.
+* It takes three arguments: the condition to be evaluated, the action to be taken if the condition is true, and the action to be taken if the condition is false.
+* The syntax for the IF() function is IF(condition, true_action, false_action).
+
+### IFNULL():
+* The IFNULL() function is used to return a specified value if an expression is NULL.
+* It takes two arguments: the expression to be evaluated, and the value to be returned if the expression is NULL.
+* The syntax for the IFNULL() function is IFNULL(expression, value).
+
+### NULLIF():
+* The NULLIF() function is used to return NULL if two expressions are equal.
+* It takes two arguments: the first expression and the second expression to be compared.
+* If the two expressions are equal, NULL is returned. If the two expressions are not equal, the value of the first expression is returned.
+* The syntax for the NULLIF() function is NULLIF(expression1, expression2).
+
+### CASE:
+* The CASE statement is used to execute different actions based on multiple conditions.
+* It is similar to the IF() function but allows for more complex conditions and actions.
+* The syntax for the CASE statement is CASE expression WHEN value1 THEN action1 WHEN value2 THEN action2 ELSE default_action END.
+
+
+
+
+
+
 
 ## Joins in mysql
 Joins are used to combine data from two or more tables based on a related column between them. In MySQL, there are different types of joins, each with its own syntax and purpose.
