@@ -292,6 +292,44 @@ SELECT * FROM employee_details WHERE department = 'Sales';
 ```
 
 
+
+## Clauses in mysql
+MySQL clauses are keywords or statements that modify the behavior of SQL statements in MySQL. Here are some common MySQL clauses:
+
+### MySQL WHERE:
+The WHERE clause is used to filter records from a table based on a specific condition.
+It is used in the SELECT, UPDATE, and DELETE statements.
+The syntax for the WHERE clause is SELECT column_name(s) FROM table_name WHERE condition.
+
+### MySQL DISTINCT:
+The DISTINCT clause is used to select unique values from a column in a table.
+It is used in the SELECT statement.
+The syntax for the DISTINCT clause is SELECT DISTINCT column_name(s) FROM table_name.
+
+### MySQL FROM:
+* The FROM clause is used to specify the table(s) from which to retrieve data.
+* It is used in the SELECT statement.
+* The syntax for the FROM clause is SELECT column_name(s) FROM table_name.
+
+### MySQL ORDER BY:
+* The ORDER BY clause is used to sort the records in a table based on one or more columns.
+* It is used in the SELECT statement.
+* The syntax for the ORDER BY clause is SELECT column_name(s) FROM table_name ORDER BY column_name(s) ASC|DESC.
+
+### MySQL GROUP BY:
+* The GROUP BY clause is used to group records in a table based on one or more columns.
+* It is used in the SELECT statement.
+* The syntax for the GROUP BY clause is SELECT column_name(s) FROM table_name GROUP BY column_name(s).
+
+### MySQL HAVING:
+* The HAVING clause is used to filter records in a table based on a condition that involves an aggregate function, such as SUM, AVG, MIN, MAX, or COUNT.
+* It is used in the SELECT statement with the GROUP BY clause.
+* The syntax for the HAVING clause is SELECT column_name(s) FROM table_name GROUP BY column_name(s) HAVING condition.
+
+
+
+
+
 ## Control Flow Functions
 In MySQL, control flow functions are used to execute different actions based on the results of logical conditions or comparisons. Here are some common control flow functions in MySQL:
 
