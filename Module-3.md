@@ -31,8 +31,20 @@ In MySQL, keys are used to uniquely identify records in a table and establish re
 * The syntax for creating a composite key is CREATE TABLE table_name (column1 datatype, column2 datatype, ..., primary key_name(key_column1, key_column2)).
 
 
+## Constraints in MySQL
+In MySQL, constraints are used to define rules and restrictions on the data that can be stored in a table. Here are some common types of constraints in MySQL:
 
+* PRIMARY KEY: A primary key constraint is used to uniquely identify each row in a table. It must contain a unique value for each record, and cannot be null.
 
+* FOREIGN KEY: A foreign key constraint is used to link one table to another table. It ensures that the values in a specific column of one table match the values in a primary key column of another table.
+
+* UNIQUE: A unique constraint ensures that the values in a specific column of a table are unique, i.e., no two rows can have the same value in that column.
+
+* NOT NULL: A not null constraint ensures that a specific column in a table cannot have null values.
+
+* CHECK: A check constraint is used to define a condition that must be true for a row to be inserted or updated in a table.
+
+* DEFAULT: A default constraint is used to specify a default value for a column when a new row is inserted into the table and the value for that column is not provided.
 
 
 
