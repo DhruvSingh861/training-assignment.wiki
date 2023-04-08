@@ -322,3 +322,15 @@ Modify-default-beta operation is used to modify the values of the fields in the 
 ### Modify-overwrite-beta:
 Modify-overwrite-beta operation is used to overwrite the values of the fields in the JSON data. It takes a specification of new values and returns the updated output with the new values overwritten. The specification is defined in the form of a JSON object, where keys represent the fields to be overwritten and values represent the new value to be applied.  
 It allows using predefined functions at 'jolt' to change values and even the type of elements
+
+
+## Wildcards
+The great power of JOLT it's in the possibility of dealing with transformations in a dynamic way. For this, we use wildcards, which are specific characters allocated in different ways in our transformations, each one with a different function.  
+One wildcard can have different functions depending on its use (LHS e RHS), in addition, we can combine different wildcards in the same transformation.
+
+### &
+### *
+### @
+### $
+### #
+### |
