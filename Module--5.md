@@ -538,3 +538,49 @@ However, in the input JSON, there is the possibility that the field "fullName" c
   }
 ]
 ```
+
+## Modify default beta functions :-
+The "modify-default-beta" operation in JOLT is used to modify the value of a specified key in the input JSON structure. If the specified key is not present in the input JSON structure, the operation sets a default value for the key. The "modify-default-beta" operation uses the following functions:
+
+### "default":
+* The "default" function sets a default value for a specified key if the key is not present in the input JSON structure.
+* The syntax for using the "default" function is as follows:
+```
+"<key>": {
+  "default": <default_value>
+}
+```
+* <key> is the key for which the default value should be set.
+* <default_value> is the default value to be set for the key.
+
+### "modify":
+* The "modify" function is used to modify the value of a specified key in the input JSON structure.
+* The syntax for using the "modify" function is as follows:
+```
+"<key>": {
+  "modify": <modification_function>
+}
+```
+* <key> is the key for which the value should be modified.
+* <modification_function> is the function used to modify the value of the key. The modification function can be any JOLT function that accepts a single argument.
+
+### "set":
+* The "set" function is used to set the value of a specified key in the input JSON structure.
+* The syntax for using the "set" function is as follows:
+```
+"<key>": {
+  "set": <new_value>
+}
+```
+* <key> is the key for which the value should be set.
+* <new_value> is the new value to be set for the key.
+
+### "remove":
+* The "remove" function is used to remove a specified key from the input JSON structure.
+* The syntax for using the "remove" function is as follows:
+```
+"<key>": {
+  "remove": true
+}
+```
+* <key> is the key to be removed from the input JSON structure.
