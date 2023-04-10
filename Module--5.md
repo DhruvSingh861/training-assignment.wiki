@@ -585,6 +585,139 @@ The "modify-default-beta" operation in JOLT is used to modify the value of a spe
 ```
 * <key> is the key to be removed from the input JSON structure.
 
+### List Functions
+* size :-returns what is the length of the array
+* firstElement :- Pull individual data (first element) out of the array
+* lastElement :- Pull individual data (last element) out of the array
+* elementAt :- return element at specific index.
+* sortedScores :- Sort the array.
+  
+example:-
+input:-
+```
+{
+  "scores" : [ 4, 2, 8, 7, 5 ]
+}
+```
+spec:-
+```
+[
+  {
+    "operation": "modify-overwrite-beta",
+    "spec": {
+      // what is the length of the scores array
+      "numScores": "=size(@(1,scores))",
+      //
+      // Pull individual data out of the scores array
+      "firstScore": "=firstElement(@(1,scores))",
+      "lastScore": "=lastElement(@(1,scores))",
+      //
+      // Assuming that the scores array is always size of 5
+      "scoreAtMidPoint": "=elementAt(@(1,scores),2)",
+      // Sort the scores ascending
+      "sortedScores": "=sort(@(1,scores))"    }
+  }
+]
+```
+output:-
+```
+{
+  "scores" : [ 4, 2, 8, 7, 5 ],
+  "numScores" : 5,
+  "firstScore" : 4,
+  "lastScore" : 5,
+  "sortedScores" : [ 2, 4, 5, 7, 8 ]
+}
+```
+
+### Math Functions
+* intSum : return sum of int array.
+* doubleSum : return sum of double array.
+* avg : return average in double.
+* sort: sort the array.
+* min :- take two arguments and return minimum of them.
+* max :- take two arguments and return maximum of them.
+* abs :- return absolute value.
+* divide :- take two arguments, lets say a and b and return a/b in double.
+* divideAndRound :- take two arguments, lets say a and b and return a/b in round off integer.
+  
+input
+```
+{
+  "intData": [
+    2,
+    7,
+    5
+  ],
+  "doubleData": [
+    0.25,
+    1.5,
+    1
+  ],
+  "a": 10,
+  "b": 5,
+  "c": 3,
+  "negative": "-1.0"
+}
+```
+spec
+```
+[
+  {
+    "operation": "modify-overwrite-beta",
+    "spec": {
+      //
+      // Sums
+      "sumIntData": "=intSum(@(1,intData))",
+      "sumLongData": "=intSum(@(1,intData))", // same as intSum but returns a Java Long
+      "sumDoubleData": "=doubleSum(@(1,doubleData))",
+      //
+      // Averages
+      "avgIntData": "=avg(@(1,intData))", // note this returns a double
+      "avgDoubleData": "=avg(@(1,doubleData))",
+      //
+      // Sort ascending
+      "sortedIntScores": "=sort(@(1,intData))",
+      //
+      // Min, Max, Absolute Value
+      "minAB": "=min(@(1,a),@(1,b))", // should be 5
+      "maxAB": "=max(@(1,a),@(1,b))", // should be 10
+      "abs": "=abs(@(1,negative))",
+      //
+      // Divide
+      "aDivB": "=divide(@(1,a),@(1,b))",
+      "aDivC": "=divide(@(1,a),@(1,c))", // will be 3.3333
+      //
+      // Divide and Round : decimal point to round to is first param
+      "aDivCRounded4": "=divideAndRound(4,@(1,a),@(1,c))"
+    }
+  }
+]
+```
+output
+```
+{
+  "intData" : [ 2, 7, 5 ],
+  "doubleData" : [ 0.25, 1.5, 1 ],
+  "a" : 10,
+  "b" : 5,
+  "c" : 3,
+  "negative" : "-1.0",
+  "sumIntData" : 14,
+  "sumLongData" : 14,
+  "sumDoubleData" : 2.75,
+  "avgIntData" : 4.666666666666667,
+  "avgDoubleData" : 0.9166666666666666,
+  "sortedIntScores" : [ 2, 5, 7 ],
+  "minAB" : 5,
+  "maxAB" : 10,
+  "abs" : 1.0,
+  "aDivB" : 2.0,
+  "aDivC" : 3.3333333333333335,
+  "aDivCRounded4" : 3.3333
+}
+```
+
 
 ## Escaping Special Characters :-
 If our key or value in input tree contains special reserved character use '\\' before that key name.
