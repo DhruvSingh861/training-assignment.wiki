@@ -584,3 +584,36 @@ The "modify-default-beta" operation in JOLT is used to modify the value of a spe
 }
 ```
 * <key> is the key to be removed from the input JSON structure.
+
+
+## Escaping Special Characters :-
+If our key or value in input tree contains special reserved character use '\\' before that key name.
+input:-
+```
+{
+  "@data": {
+    "clientId": "1234",
+    "clientName": "Acme"
+  }
+}
+```
+spec:-
+```
+[
+  {
+    "operation": "shift",
+    "spec": {
+      "\\@data": "newData"
+    }
+  }
+]
+```
+output:-
+```
+{
+  "newData" : {
+    "clientId" : "1234",
+    "clientName" : "Acme"
+  }
+}
+```
