@@ -452,9 +452,7 @@ However, the input JSON never provides category information, so we need to manua
 ]
 ```
 The value contained after the wildcard # will always be assigned to the field declared in the RHS, which in our case is the "category" field within the "product" object.
-```
   
-
 RHS Example: We have an input JSON containing a list of products:
 ```
 {
