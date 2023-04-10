@@ -329,8 +329,214 @@ The great power of JOLT it's in the possibility of dealing with transformations 
 One wildcard can have different functions depending on its use (LHS e RHS), in addition, we can combine different wildcards in the same transformation.
 
 ### &
+* The "&" wildcard represents the root of the input JSON structure. It is used to reference the entire input JSON structure in transformation specifications.
+* The "&" wildcard is often used in conjunction with other JOLT operators, such as the "flatten" operator, to manipulate the entire input JSON structure.
+  
 ### *
+* The "*" wildcard matches any key in a JSON object. It is used in transformation specifications to apply the same transformation to all keys in an object.
+* The "*" wildcard can be used with other JOLT operators, such as the "default" operator, to set default values for all keys in an object.
+* Can also be used with shift, remove, cardinality, modify-default-beta e modify-overwrite-beta
+  
 ### @
+* references the value of a field or object contained in the input JSON, but has different effects depending on its usage in LHS and RHS.  
+We have a JSON containing isolated Product's information:
+```
+{
+  "key": "code",
+  "value": "123-ABC"
+}
+```
+And we need to group them into a "product" object, relating the "key" field to the "value" field:
+```
+{
+  "product": {
+    "code": "123-ABC"
+  }
+}
+```
+Our transformation will be:
+```
+[
+  {
+    "operation": "shift",
+    "spec": {
+      "value": "product.@(1,key)"
+    }
+  }
+]
+```
+* he use of @ in both LHS and RHS involves declaring the level at which we are seeking information and counting levels from level 1 onwards.
+* In this case, the "key" field is on the same level as the "value" field, so we use the number 1.
+* The usage of @ in LHS follows the same way as in RHS.
+  
 ### $
+* References the name of a field or object contained in the input JSON to be used as the value of a field or object in the output JSON.
+We have a input JSON containing product's data:
+```
+{
+  "product": {
+    "name": "Product Example",
+    "value": 10,
+    "category": "CATEG-1",
+    "weight": 25
+  }
+}
+``` 
+And we need a JSON to know what product information is being provided:
+```
+{
+  "product": [
+    "name",
+    "value",
+    "category",
+    "weight"
+  ]
+}
+``` 
+
+Our transformation will be:
+```
+[
+  {
+    "operation": "shift",
+    "spec": {
+      "product": {
+        "*": {
+          "$": "product[]"
+        }
+      }
+    }
+  }
+]
+``` 
+What we did was select all (*) the fields of the object "product", then take the name ($) of each one of them and assign them to a list named "product". 
+That way we can get the name of each field and not their values.
+
+   
 ### #
+* If used in LHS, it has the function of entering values ​​manually in the output JSON.
+* In RHS, on the other hand, it is applicable only to create lists and has the function of grouping certain content of the input JSON within the list to be created.  
+We have an input JSON with Product information:
+```
+{ 
+  "product": { 
+    "name": "Product Example", 
+    "value": 10, 
+    "weight": 25 
+  } 
+}
+```
+And we need a JSON that contains product name, value, weight and category information:
+```
+{ 
+  "product": { 
+    "name": "Product Example", 
+    "value": 10, 
+    "category": "CATEG-1", 
+    "weight": 25 
+  } 
+}
+```
+However, the input JSON never provides category information, so we need to manually add this field:
+```
+[
+  {
+    "operation": "shift",
+    "spec": {
+      "product": {
+        "*": "product.&",
+        "#DEFAULT-CATEGORY": "product.category"
+      }
+    }
+  }
+]
+```
+The value contained after the wildcard # will always be assigned to the field declared in the RHS, which in our case is the "category" field within the "product" object.
+```
+  
+
+RHS Example: We have an input JSON containing a list of products:
+```
+{
+  "products": [
+    {
+      "code": "PROD-A",
+      "value": 10
+    },
+    {
+      "code": "PROD-B",
+      "value": 20
+    }
+  ]
+}
+```
+And we just need to change the name of the field "value" to "price":
+```
+{
+  "products": [
+    {
+      "code": "PROD-A",
+      "price": 10
+    },
+    {
+      "code": "PROD-B",
+      "price": 20
+    }
+  ]
+}
+``` 
+Our transformation will be:
+```
+[
+  {
+    "operation": "shift",
+    "spec": {
+      "products": {                      <- level 2 
+        "*": {                           <- level 1    
+          "code": "products[#2].&",      <- level 0
+
+          "value": "products[#2].price"  <- level 0 
+        }
+      }
+    }
+  }
+] 
+```
+The use of # in RHS involves declaring the level at where we are seeking information. The declaration [#2] represents the creation of a list ([]) and that it must group (#) all the information that is found 2 levels above.  
+We need this declaration in order to guarantee the correct grouping of each product with its respective "code" and "price"  
+That is, in "code": "products [# 2]. &" We are taking the value from the "code" field and throwing it to another "code" field within a list named "products", and in "value": "products [# 2] .price" we take the value from the "value" field and throw it into a field named "price" within the same "products" list.
+  
 ### |
+It allows referencing multiple fields or objects of an input JSON so that, regardless of the name of the field or object, its value is allocated to the same destination in the output JSON.  
+We have an input JSON containing customer data:
+```
+{
+  "customer": {
+    "fullName": "Customer Example",
+    "email": "customer-example@email.com"
+  }
+}
+```
+And we need a JSON of the following structure:
+```
+{
+  "customer": {
+    "name": "Customer Example",
+    "email": "customer-example@email.com"
+  }
+}
+```
+However, in the input JSON, there is the possibility that the field "fullName" comes with the name "customerName", so we need the transformation to be prepared to recognize the two possibilities:
+```
+[
+  {
+    "operation": "shift",
+    "spec": {
+      "customer": {
+        "fullName|customerName": "customer.nome",
+        "email": "customer.&"
+      }
+    }
+  }
+]
+```
