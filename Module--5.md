@@ -11,7 +11,7 @@
   } 
 ]
 ```
-"operations": defines the type of transformation that will be applied  
+"operations": defines the type of transformation that will be applied.  
 "spec": field where to put the transformation  
 "[]": the JOLT basic structure is also a JSON: therefore, we can chain multiple operations inside the list.  
 
