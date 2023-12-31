@@ -73,6 +73,61 @@ include that interface in a class (that is, when you “implement” the interfa
 variable names will be in scope as constants. (This is similar to using a header file in C/C++
 to create a large number of #defined constants or const declarations.)
 * One interface can inherit another by use of the keyword extends. The syntax is the same as for inheriting classes.
+* Interface inside Interface 👍  (Remember inner Interface inside outer Interface can only be public, if not it will give COMPILE TIME ERROR)
+```
+import java.util.*;
+interface Test {
+    interface Yes {
+        void show();
+    }
+}
+ 
+class Testing implements Test.Yes {
+    public void show()
+    {
+        System.out.println("show method of interface");
+    }
+}
+ 
+class A {
+    public static void main(String[] args)
+    {
+        Test.Yes obj;
+        Testing t = new Testing();
+        obj = t;
+        obj.show();
+    }
+}
+```
+* Interface inside Class :
+```
+import java.util.*;
+ 
+class Test {
+    protected interface Yes {
+        void show();
+    }
+}
+ 
+class Testing implements Test.Yes {
+    public void show()
+    {
+        System.out.println("show method of interface");
+    }
+}
+ 
+// Driver Class
+class A {
+    // main function
+    public static void main(String[] args)
+    {
+        Test.Yes obj;
+        Testing t = new Testing();
+        obj = t;
+        obj.show();
+    }
+}
+```
 
 
 
