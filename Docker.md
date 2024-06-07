@@ -1,2 +1,33 @@
 # Docker
-Docker is a software framework for building, running, and managing containers on servers and the cloud. 
+* Docker is a software framework for building, running, and managing containers on servers and the cloud.  
+* Docker is a powerful tool used for developing, packaging, and deploying applications efficiently.  
+* It reduces your delay between writing code and running it in production. You can create self-contained environments known as containers. That can run consistently on different platforms.  
+* You need to install the Docker engine on your computer or device. The Docker engine allows you to create and manage docker containers, docker images, docker hub, docker desktop, etc.  
+
+## Docker Installation on Ubuntu
+* `sudo apt-get update`
+* `sudo apt install docker.io`
+* `sudo systemctl enable docker`start docker.
+* `sudo docker run hello-world` to test if installation is done correctly, "Hello from Docker" should be printed.
+* `docker --help` get commands used
+
+## Common Commands:
+  `run`         Create and run a new container from an image  
+  `exec`        Execute a command in a running container  
+  `ps`          List containers  
+  `build`       Build an image from a Dockerfile  
+  `pull`        Download an image from a registry  
+  `push`        Upload an image to a registry  
+  `images`      List images  
+  `login`       Log in to a registry  
+  `logout`      Log out from a registry  
+  `search`      Search Docker Hub for images  
+  `version`     Show the Docker version information  
+  `info`        Display system-wide information  
+
+## Running Postgres on Docker container
+* `sudo docker login` Login with your Docker ID to push and pull images from Docker Hub.
+* `docker pull postgres:alpine` download image for postgres (alpine version).
+* `sudo docker images` list all images present.
+* `sudo docker run --name postgres-0 -e POSTGRES_PASSWORD=password -d -p 5432:5432 postgres:alpine` running postgres container on default port (with password 'password').
+* `sudo docker ps` list containers (you can see postgres-0 running).
