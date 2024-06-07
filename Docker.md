@@ -30,4 +30,37 @@
 * `docker pull postgres:alpine` download image for postgres (alpine version).
 * `sudo docker images` list all images present.
 * `sudo docker run --name postgres-0 -e POSTGRES_PASSWORD=password -d -p 5432:5432 postgres:alpine` running postgres container on default port (with password 'password').
-* `sudo docker ps` list containers (you can see postgres-0 running).
+* `sudo docker ps` list containers (you can see postgres-0 running).  
+  
+  
+* `sudo docker exec -it postgres-0 bash` this command will let you get inside the actual container. exec means interact inside postgres-0 using bash command.
+* `pwd` get inside root folder
+* `ls` get file structure
+* `psql -U  postgres` -U for user name ('postgress' has root access).
+* `\du` to see user
+* `create database test;` create database
+* `\l` show all databases
+* `\c test` connect to 'test' database
+* `\d` get relations
+
+
+
+
+
+
+  
+  
+  
+Connection options:
+  -h, --host=HOSTNAME      database server host or socket directory (default: "local socket")
+  -p, --port=PORT          database server port (default: "5432")
+  -U, --username=USERNAME  database user name (default: "root")
+  -w, --no-password        never prompt for password
+  -W, --password           force password prompt (should happen automatically)
+
+
+
+
+
+
+
