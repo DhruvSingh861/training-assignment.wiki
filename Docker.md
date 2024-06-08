@@ -42,8 +42,12 @@
 * `\l` show all databases
 * `\c test` connect to 'test' database
 * `\d` get relations
+* `sudo docker stop CONTAINER_ID` stop the container by viewing container id from `docker ps`.
 
 
+## Connect the container running postgres image to Local Machine
+* `psql -h localhost -p 5432 -U` postgrers get you inside of that instance running postgres.
+* `\q` to quit out of this.
 
 
 
