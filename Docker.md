@@ -49,6 +49,18 @@
 * `psql -h localhost -p 5432 -U` postgrers get you inside of that instance running postgres.
 * `\q` to quit out of this.
 
+## Running Redis on Docker container
+* `sudo docker pull redis` pull redis image form docker hub. no version specified means default latest version
+* `sudo docker run --name redis01 -d redis` -d means run it in demon mode (in background)
+* `sudo docker exec -it 3e27 sh` execute redis container. sh means shell, -it means run it in interactive mode, 3e27 is container ids 1st 4 letters.
+
+
+
+
+
+
+
+
 
 
 
@@ -61,7 +73,6 @@ Connection options:
   -U, --username=USERNAME  database user name (default: "root")
   -w, --no-password        never prompt for password
   -W, --password           force password prompt (should happen automatically)
-
 
 
 
