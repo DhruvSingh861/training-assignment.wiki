@@ -53,7 +53,7 @@
 * `sudo docker pull redis` pull redis image form docker hub. no version specified means default latest version
 * `sudo docker run --name redis01 -d redis` -d means run it in demon mode (in background)
 * `sudo docker exec -it 3e27 sh` execute redis container. sh means shell, -it means run it in interactive mode, 3e27 is container ids 1st 4 letters.
-
+* **`sudo docker run --name redis02 -v redis.conf:/usr/local/etc/redis/redis.conf -d redis`** in order to use a specific config file, we have to map a value. the file in left hand side is our config file and the file in the right hand side is redis config file inside the container.
 
 
 
