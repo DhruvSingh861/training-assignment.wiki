@@ -29,7 +29,9 @@
 * `sudo docker login` Login with your Docker ID to push and pull images from Docker Hub.
 * `docker pull postgres:alpine` download image for postgres (alpine version).
 * `sudo docker images` list all images present.
-* `sudo docker run --name postgres-0 -e POSTGRES_PASSWORD=password -d -p 5432:5432 postgres:alpine` running postgres container on default port (with password 'password').
+* `sudo docker run --name postgres-0 -e POSTGRES_PASSWORD=password -d -p 5432:5432 postgres:alpine` running postgres container on default 
+port (with password 'password').
+* `docker run --name postgres11 -e POSTGRES_PASSWORD=password -d -p 5432:5432 postgres`
 * `sudo docker ps` list containers (you can see postgres-0 running).  
   
   
