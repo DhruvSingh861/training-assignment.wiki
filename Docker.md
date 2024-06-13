@@ -45,6 +45,7 @@ port (with password 'password').
 * `\c test` connect to 'test' database
 * `\d` get relations
 * `sudo docker stop CONTAINER_ID` stop the container by viewing container id from `docker ps`.
+* `sudo docker rm CONTAINER_ID` remove that container (do it before creating a container with same name.)
 
 
 ## Connect the container running postgres image to Local Machine
