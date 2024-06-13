@@ -46,7 +46,7 @@ port (with password 'password').
 * `\d` get relations
 * `sudo docker stop CONTAINER_ID` stop the container by viewing container id from `docker ps`.
 * `sudo docker rm CONTAINER_ID` remove that container (do it before creating a container with same name.)
-* `sudo docker start 3e27' start an exited (stopped) container.  
+* `sudo docker start 3e27` start an exited (stopped) container.  
  
 
 ## Connect the container running postgres image to Local Machine
