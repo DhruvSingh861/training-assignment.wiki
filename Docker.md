@@ -62,24 +62,24 @@ port (with password 'password').
 ## Explanation of run command
 `sudo docker run --name redis01 -p 6379:6379 -d redis`  
   
-sudo: This command runs the following Docker command with superuser (administrator) privileges. It's often required to execute Docker commands, especially on systems where Docker needs elevated permissions to create and manage containers.  
-  
-docker: This is the Docker command-line client that allows you to interact with Docker. It's the primary command to manage Docker containers, images, networks, and volumes.
-  
-run: This command creates and starts a new container from a specified Docker image. If the image is not available locally, Docker will pull it from the Docker Hub or another configured Docker registry.
-  
---name redis01: This option assigns a custom name to the container, in this case, redis01. Naming containers makes it easier to manage and reference them later (e.g., for stopping, starting, or inspecting them). Without this option, Docker would assign a random name.
-  
--p 6379:6379: This option publishes a container's port to the host. The format is hostPort:containerPort. Here's what each part means:
-  
-6379 (first part): The port number on the host machine. This is the port you will use to access the Redis server from outside the container (e.g., from your Java application or other tools).
-  
-6379 (second part): The port number inside the container where the Redis server is listening. By default, Redis listens on port 6379 inside the container.
+* sudo: This command runs the following Docker command with superuser (administrator) privileges. It's often required to execute Docker commands, especially on systems where Docker needs elevated permissions to create and manage containers.  
+   
+* docker: This is the Docker command-line client that allows you to interact with Docker. It's the primary command to manage Docker containers, images, networks, and volumes.
+   
+* run: This command creates and starts a new container from a specified Docker image. If the image is not available locally, Docker will pull it from the Docker Hub or another configured Docker registry.
+   
+* --name redis01: This option assigns a custom name to the container, in this case, redis01. Naming containers makes it easier to manage and reference them later (e.g., for stopping, starting, or inspecting them). Without this option, Docker would assign a random name.
+   
+* -p 6379:6379: This option publishes a container's port to the host. The format is hostPort:containerPort. Here's what each part means:
+   
+* 6379 (first part): The port number on the host machine. This is the port you will use to access the Redis server from outside the container (e.g., from your Java application or other tools).
+   
+* 6379 (second part): The port number inside the container where the Redis server is listening. By default, Redis listens on port 6379 inside the container.
 This option maps port 6379 on your host machine to port 6379 inside the container, allowing external access to Redis running inside the container.
-  
--d: This option runs the container in detached mode, meaning the container runs in the background. If you omit this option, the container will run in the foreground, and you will see its logs and output in your terminal.
-  
-redis: This is the name of the Docker image to use for the container. If the redis image is not already available on your local system, Docker will automatically pull it from Docker Hub, the default public registry.
+   
+* -d: This option runs the container in detached mode, meaning the container runs in the background. If you omit this option, the container will run in the foreground, and you will see its logs and output in your terminal.
+   
+* redis: This is the name of the Docker image to use for the container. If the redis image is not already available on your local system, Docker will automatically pull it from Docker Hub, the default public registry.
 
 
 
